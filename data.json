@@ -31,11 +31,35 @@
 "SXcGakEkpmhW7V2yzR9aEj",
 "UfDttndA5ARuod9zTCRj7j",
 "Vv9yvMfXD95GV8CjUg1YEi",
-"WhMpBBUzEfQBQbTa5HxBUW"
+"WhMpBBUzEfQBQbTa5HxBUW",
+"9JP5tDXCUJQQAThERpEvR2",
+"Shwro5C9R6TbN61JstpLz9"
 ],
 "appUrl": "https://teacherzahra.github.io/khatwa-app/"
 },
 "items": [
+{
+"id": "a3PmQj4fS",
+"title": "مراجعة تفاعلية — علوم الصف الرابع — الوحدة الثالثة",
+"desc": "مراجعة تفاعلية لدروس الوحدة الثالثة في علوم الصف الرابع.",
+"cat": "tests",
+"grade": 4,
+"subj": "sci",
+"url": "https://claude.ai/artifact/3PmQj4fSvR6YMpKNwyx9zT",
+"cover": "",
+"date": "2026-12-12"
+},
+{
+"id": "aMVsG7SjQ",
+"title": "تدرّب على الاختبار القصير (٢) — رياضيات الصف الرابع",
+"desc": "تدريب تفاعلي استعداداً للاختبار القصير (٢) في رياضيات الصف الرابع.",
+"cat": "tests",
+"grade": 4,
+"subj": "math",
+"url": "https://claude.ai/artifact/MVsG7SjQZGdQbwa5GoRX4K",
+"cover": "",
+"date": "2026-12-12"
+},
 {
 "id": "st-matter",
 "title": "حالات المادة",
@@ -218,7 +242,7 @@
 "id": "aAn6vg76v",
 "title": "مراجعة وحدة العلوم – الصف الرابع",
 "desc": "نشاط تفاعلي لمراجعة دروس وحدة العلوم للصف الرابع.",
-"cat": "activities",
+"cat": "tests",
 "grade": 4,
 "subj": "sci",
 "url": "https://claude.ai/artifact/An6vg76vEgJvcTqpWoEjmp",
@@ -910,7 +934,7 @@
 "id": "aTxWQBKXU",
 "title": "تدريب الرياضيات – الصف الرابع",
 "desc": "اختبار تفاعلي لمراجعة الاختبار القصير (١)، فيه تصحيح فوري وشرح وتلميح لكل سؤال، مع تدريبات إضافية.",
-"cat": "activities",
+"cat": "tests",
 "grade": 4,
 "subj": "math",
 "url": "https://claude.ai/artifact/TxWQBKXUKZbLQdfcMuWK1e",
@@ -932,7 +956,7 @@
 "id": "aR739FwXi",
 "title": "تدريب رحلة عُمان",
 "desc": "اختبار تدريبي تفاعلي عن اليوم الوطني العُماني ونزوى والجبل الأخضر وصُور، مع شرح بعد كل إجابة.",
-"cat": "activities",
+"cat": "tests",
 "grade": 0,
 "subj": "gen",
 "url": "https://claude.ai/artifact/R739FwXi1YbAeRPoqPmGuZ",
@@ -1186,7 +1210,7 @@
 "id": "aQEfPoJu9",
 "title": "اختبار الهيكل والعضلات",
 "desc": "اختبار قصير تفاعلي بالصور: الهيكل العظمي والعضلات والأدوية وتصنيف الحيوانات.",
-"cat": "activities",
+"cat": "tests",
 "grade": 4,
 "subj": "sci",
 "url": "https://claude.ai/artifact/QEfPoJu9cDdv3JkCZngyrf",
