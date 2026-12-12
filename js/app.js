@@ -173,10 +173,43 @@ function renderLib(){
 function goLib(){var el=$("library");el.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});}
 function setFilter(o){for(var k in o)S[k]=o[k];S.n=12;renderLib();}
 
+/* ---------- صفحة القسم أو الصف ---------- */
+var P={on:false,type:"",key:"",f:"all",q:"",n:12};
+function pageList(){
+  var q=norm(P.q).trim();
+  return newest().filter(function(i){
+    if(P.type=="c"){if(i.cat!=P.key)return false;if(P.f!="all"&&i.grade&&i.grade!=+P.f)return false;}
+    else{if(i.grade&&i.grade!=+P.key)return false;if(P.f!="all"&&i.cat!=P.f)return false;}
+    if(q&&norm(i.title+" "+(i.desc||"")).indexOf(q)<0)return false;
+    return true;
+  });
+}
+function renderPage(){
+  var chips;
+  if(P.type=="c")chips=['<button class="chip" data-pf="all" aria-pressed="'+(P.f=="all")+'">كل الصفوف</button>'].concat(GRADES.map(function(g){return '<button class="chip" data-pf="'+g.n+'" aria-pressed="'+(P.f==String(g.n))+'"><span style="width:10px;height:10px;border-radius:50%;background:'+g.c+'"></span>'+g.t+'</button>';}));
+  else chips=['<button class="chip" data-pf="all" aria-pressed="'+(P.f=="all")+'">كل الأقسام</button>'].concat(CATS.filter(function(c){return DATA.items.some(function(i){return i.cat==c.k&&(!i.grade||i.grade==+P.key);});}).map(function(c){return '<button class="chip" data-pf="'+c.k+'" aria-pressed="'+(P.f==c.k)+'">'+c.t+'</button>';}));
+  $("pg-chips").innerHTML=chips.join("");
+  var L=pageList();
+  $("pg-count").textContent=AR(L.length)+" عمل";
+  $("pg-grid").innerHTML=L.length?L.slice(0,P.n).map(cardHTML).join(""):'<div class="empty"><b>لا توجد أعمال هنا بعد</b>جرّب اختياراً آخر.</div>';
+  var more=L.length-P.n;$("pg-more").innerHTML=more>0?'<button class="btn b-line" id="pg-more-btn">عرض المزيد ('+AR(more)+')</button>':"";
+}
+function openPage(type,key){
+  var head=$("pg-head"),c,title,sub,icon;
+  if(type=="c"){c=CAT[key];if(!c)return false;title=c.t;sub=c.s;icon=ico(c.k,40);head.style.setProperty("--c",c.c);head.className="pg-head";}
+  else{c=GRADES[+key-1];if(!c)return false;title=c.t;sub="كل أعمال "+c.t+"، ومعها الأعمال المناسبة لكل الصفوف.";icon=AR(c.n);head.style.setProperty("--c",c.c);head.className="pg-head"+(c.n==2?" yel":"");}
+  P.on=true;P.type=type;P.key=key;P.f="all";P.q="";P.n=12;$("pg-in").value="";
+  $("pg-h").textContent=title;$("pg-sub").textContent=sub;$("pg-ico").innerHTML=icon;
+  renderPage();
+  var pg=$("page");pg.classList.add("on");pg.scrollTop=0;document.body.style.overflow="hidden";
+  setTimeout(function(){$("pg-back").focus();},50);
+  return true;
+}
+function closePage(){P.on=false;$("page").classList.remove("on");if(!$("dlg").classList.contains("on"))document.body.style.overflow="";}
 /* ---------- النوافذ ---------- */
 var lastFocus=null;
 function openDlg(html){lastFocus=document.activeElement;$("sheet").innerHTML='<button class="x" data-close aria-label="إغلاق">'+ico("x",20)+'</button>'+html;$("dlg").classList.add("on");document.body.style.overflow="hidden";setTimeout(function(){var f=$("sheet").querySelector(".sb .btn,.sb a,.x");if(f)f.focus();},30);}
-function closeDlg(){$("dlg").classList.remove("on");$("sheet").innerHTML="";document.body.style.overflow="";if(/^#w-/.test(location.hash))history.replaceState(null,"",location.pathname+location.search);if(lastFocus&&lastFocus.focus)lastFocus.focus();}
+function closeDlg(){$("dlg").classList.remove("on");$("sheet").innerHTML="";$("sheet").style.width="";document.body.style.overflow=P.on?"hidden":"";if(/^#w-/.test(location.hash)&&!P.on)history.replaceState(null,"",location.pathname+location.search);if(lastFocus&&lastFocus.focus)lastFocus.focus();}
 function openItem(id,push){
   var i=BY[id];if(!i)return;
   var c=CAT[i.cat]||CATS[0],g=gradeOf(i),k=kind(i),acts="";
@@ -192,7 +225,7 @@ function openItem(id,push){
     '<div class="acts">'+(acts||'<span style="color:var(--ink-2)">سيتوفر قريباً.</span>')+'</div>'+
     '<div class="share-row"><span>شارك:</span><a class="btn b-wa" style="min-height:44px;padding:8px 16px" href="https://wa.me/?text='+encodeURIComponent(msg)+'" target="_blank" rel="noopener">'+WA_SVG+'واتساب</a><button class="btn b-line" style="min-height:44px;padding:8px 16px" data-copy="'+esc(i.id)+'">'+ico("copy",18)+'نسخ الرابط</button>'+
     (navigator.share?'<button class="btn b-line" style="min-height:44px;padding:8px 16px" data-nshare="'+esc(i.id)+'">'+ico("share",18)+'مشاركة</button>':"")+'</div></div>');
-  if(push!==false&&location.hash!=="#w-"+i.id)history.replaceState(null,"","#w-"+i.id);
+  if(push!==false&&!P.on&&location.hash!=="#w-"+i.id)history.replaceState(null,"","#w-"+i.id);
 }
 function copyText(t){
   if(navigator.clipboard&&navigator.clipboard.writeText)return navigator.clipboard.writeText(t).then(function(){toast("نُسخ الرابط");},function(){prompt("انسخ الرابط:",t);});
@@ -221,7 +254,7 @@ function openBook(id){
   $("viewer").classList.add("on");document.body.style.overflow="hidden";vRender();$("v-close").focus();
 }
 function vGo(d){var n=vPages().length;V.p=Math.max(1,Math.min(n,V.p+d*vStep()));if(V.two&&V.p%2==0&&d<0)V.p=Math.max(1,V.p-1);vRender();}
-function closeBook(){$("viewer").classList.remove("on");document.body.style.overflow="";$("v-stage").innerHTML="";}
+function closeBook(){$("viewer").classList.remove("on");document.body.style.overflow=P.on?"hidden":"";$("v-stage").innerHTML="";}
 
 /* ---------- مشغّل الفيديو ---------- */
 function playVideo(id){
@@ -266,8 +299,10 @@ document.addEventListener("click",function(e){
     document.querySelectorAll('[data-fav="'+id+'"]').forEach(function(b){b.setAttribute("aria-pressed",FAV[id]?"true":"false");});
     toast(FAV[id]?"أُضيف إلى مفضّلتك":"أُزيل من مفضّلتك");if(S.fav)renderLib();return;}
   if(d.open){openItem(d.open);return;}
-  if(d.grade){setFilter({grade:+d.grade,cat:"all",fav:false});goLib();return;}
-  if(d.cat){setFilter({cat:d.cat,grade:0,fav:false});goLib();return;}
+  if(d.grade){location.hash="#g"+d.grade;return;}
+  if(d.cat){location.hash="#c-"+d.cat;return;}
+  if(d.pf!=null){P.f=d.pf;P.n=12;renderPage();return;}
+  if(t.id=="pg-more-btn"){P.n+=12;renderPage();return;}
   if(d.fg!=null){setFilter({grade:+d.fg,fav:false});return;}
   if(d.fc){setFilter({cat:d.fc});return;}
   if(t.hasAttribute("data-fav-filter")){setFilter({fav:!S.fav,grade:0});return;}
@@ -287,7 +322,8 @@ document.addEventListener("keydown",function(e){
     else if(e.key=="ArrowRight")vGo(-1);
     return;
   }
-  if(e.key=="Escape"&&$("dlg").classList.contains("on"))closeDlg();
+  if(e.key=="Escape"&&$("dlg").classList.contains("on")){closeDlg();return;}
+  if(e.key=="Escape"&&P.on)$("pg-back").click();
   if((e.key=="Enter"||e.key==" ")&&e.target.classList&&e.target.classList.contains("stone")){e.preventDefault();e.target.dispatchEvent(new MouseEvent("click",{bubbles:true}));}
 });
 $("dlg").addEventListener("click",function(e){if(e.target===$("dlg"))closeDlg();});
@@ -304,6 +340,8 @@ $("theme-btn").addEventListener("click",function(){
 $("privacy-btn").addEventListener("click",privacy);
 $("fav-foot").addEventListener("click",function(){setFilter({fav:true,grade:0});goLib();});
 $("v-close").addEventListener("click",closeBook);
+$("pg-back").addEventListener("click",function(){if(/^#[cg]/.test(location.hash)){history.pushState(null,"",location.pathname+location.search);}closePage();});
+var pT;$("pg-in").addEventListener("input",function(){clearTimeout(pT);var v=this.value;pT=setTimeout(function(){P.q=v;P.n=12;renderPage();},180);});
 $("v-next").addEventListener("click",function(){vGo(1);});
 $("v-prev").addEventListener("click",function(){vGo(-1);});
 $("v-range").addEventListener("input",function(){V.p=+this.value;vRender();});
@@ -313,13 +351,16 @@ $("v-range").addEventListener("input",function(){V.p=+this.value;vRender();});
 })();
 window.addEventListener("hashchange",route);
 function route(){
+  var pc=/^#c-([a-z]+)$/.exec(location.hash),pgm=/^#g([1-4])$/.exec(location.hash);
+  if(pc&&openPage("c",pc[1]))return;
+  if(pgm&&openPage("g",pgm[1]))return;
+  if(P.on&&!/^#w-/.test(location.hash))closePage();
   var m=/^#w-([A-Za-z0-9_-]+)$/.exec(location.hash);
   if(m&&BY[m[1]]){
     var i=BY[m[1]];
     setTimeout(function(){openItem(i.id,false);},60);
     return;
   }
-  var g=/^#g([1-4])$/.exec(location.hash);if(g){setFilter({grade:+g[1]});goLib();}
 }
 
 /* ---------- البدء ---------- */

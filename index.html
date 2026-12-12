@@ -462,6 +462,42 @@ img{display:block;max-width:100%}
   <div class="vstage" id="v-stage"></div>
   <div class="vfoot"><button class="ib" id="v-prev" aria-label="الصفحة السابقة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button><span id="v-num"></span><label class="sr" for="v-range">انتقل إلى صفحة</label><input type="range" id="v-range" min="1" value="1"><button class="ib" id="v-next" aria-label="الصفحة التالية"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button></div>
 </div>
+<!-- ================= صفحة القسم / الصف ================= -->
+<style>
+.page{position:fixed;inset:0;z-index:90;background:var(--bg);overflow-y:auto;display:none;overscroll-behavior:contain}
+.page.on{display:block;animation:slidein .28s ease-out}
+@keyframes slidein{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+.pg-head{background:var(--c);color:#fff;position:relative;overflow:hidden}
+.pg-head.yel{color:#16224F}
+.pg-head .wrap{padding-top:calc(16px + env(safe-area-inset-top));padding-bottom:30px}
+.pg-bar{display:flex;align-items:center;gap:10px;margin-bottom:20px}
+.pg-bar .ib{background:rgba(255,255,255,.92);color:#16224F;border:0}
+.pg-bar .bk{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:8px 16px 8px 12px;border-radius:999px;border:0;background:rgba(255,255,255,.92);color:#16224F;font-weight:700}
+.pg-bar .bk svg{width:20px;height:20px}
+.pg-tools .chip,.frow .chip{flex:none}
+.pg-title{display:flex;align-items:center;gap:18px}
+.pg-title .ci{width:76px;height:76px;border-radius:24px;background:rgba(255,255,255,.95);color:var(--c);display:grid;place-items:center;flex:none;box-shadow:0 6px 0 rgba(0,0,0,.18);transform:rotate(-4deg);font-family:var(--f-d);font-size:3rem;line-height:1}
+.pg-title .ci svg{width:40px;height:40px}
+.pg-title h2{font-size:clamp(2rem,5vw,3rem)}
+.pg-title p{font-weight:500;opacity:.95}
+.pg-body{padding-top:20px;padding-bottom:60px}
+.pg-tools{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px 2px 4px;margin-bottom:12px}
+.pg-tools::-webkit-scrollbar{display:none}
+.pg-q{display:flex;gap:10px;align-items:center;margin-bottom:20px;flex-wrap:wrap}
+.pg-q input{flex:1;min-width:200px;font:500 1rem var(--f-b);color:var(--ink);background:var(--surface);border:2px solid var(--line);border-radius:999px;min-height:48px;padding:6px 18px}
+</style>
+<div class="page" id="page" role="dialog" aria-modal="true" aria-labelledby="pg-h">
+  <header class="pg-head" id="pg-head"><div class="wrap">
+    <div class="pg-bar"><button class="bk" id="pg-back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>الرئيسية</button></div>
+    <div class="pg-title"><span class="ci" id="pg-ico"></span><div><h2 id="pg-h"></h2><p id="pg-sub"></p></div></div>
+  </div></header>
+  <div class="wrap pg-body">
+    <div class="pg-tools" id="pg-chips" role="group" aria-label="تصفية"></div>
+    <div class="pg-q"><label class="sr" for="pg-in">ابحث هنا</label><input id="pg-in" type="search" placeholder="ابحث هنا…"><span class="count" id="pg-count" aria-live="polite"></span></div>
+    <div class="grid" id="pg-grid"></div>
+    <div class="more" id="pg-more"></div>
+  </div>
+</div>
 <div class="toast" id="toast" role="status"></div>
 
 <script src="js/covers.js"></script>
