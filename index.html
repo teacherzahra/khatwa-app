@@ -4,92 +4,467 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>منصة خطوة ذكية التعليمية</title>
-<meta name="description" content="دروس وألعاب وأنشطة تفاعلية في الرياضيات والعلوم للصفوف من الأول إلى الرابع">
-<meta name="theme-color" content="#0A7F8C">
+<meta name="description" content="دروس وألعاب وأنشطة وكتب تفاعلية في الرياضيات والعلوم للصفوف من الأول إلى الرابع، مع ركن خاص لطلبة الدمج السمعي. من تصميم أ. زهرة العلوية.">
+<meta name="theme-color" content="#FFC83D" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141A3A" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://teacherzahra.github.io/khatwa-app/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_OM">
+<meta property="og:title" content="منصة خطوة ذكية التعليمية">
+<meta property="og:description" content="دروس وألعاب وأنشطة تفاعلية في الرياضيات والعلوم للصفوف ١–٤، مع ركن للدمج السمعي.">
+<meta property="og:url" content="https://teacherzahra.github.io/khatwa-app/">
+<meta property="og:image" content="https://teacherzahra.github.io/khatwa-app/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="خطوة ذكية">
-<meta name="mobile-web-app-capable" content="yes">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@700;800&family=Tajawal:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="preload" href="fonts/lalezar-ar.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/readex-ar-400.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-/* صفحة تثبيت تطبيق «خطوة ذكية»: أيقونة كبيرة وزر واحد */
-:root{--ink:#13254A;--ink-2:#4A5A7B;--brand:#0A7F8C;--brand-d:#065C66;--sun:#FFC233;--g1:#F2604B;--g2:#2B8FD6;--g3:#23A86B;--bg:#F4F8FC}
-*{box-sizing:border-box}
-html,body{min-height:100%}
-body{margin:0;font-family:"Tajawal",system-ui,Tahoma,sans-serif;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased}
-.top{position:relative;background:linear-gradient(160deg,#19B4C4,#07606D);color:#fff;text-align:center;padding:calc(44px + env(safe-area-inset-top)) 24px 190px;overflow:hidden}
-.top::before,.top::after{content:"";position:absolute;border-radius:50%;background:rgba(255,255,255,.07)}
-.top::before{width:340px;height:340px;top:-160px;left:-120px}
-.top::after{width:260px;height:260px;bottom:-140px;right:-80px}
-.steps{position:absolute;inset:auto 0 0 0;height:70px;display:flex;align-items:flex-end;justify-content:center;gap:0;opacity:.18}
-.steps i{width:56px;background:#fff;border-radius:10px 10px 0 0}
-.steps i:nth-child(1){height:24px}.steps i:nth-child(2){height:40px}.steps i:nth-child(3){height:56px}.steps i:nth-child(4){height:70px}
-h1{position:relative;font-family:"Baloo Bhaijaan 2","Tajawal",sans-serif;font-size:clamp(1.6rem,7vw,2.3rem);text-wrap:balance;line-height:1.2;margin:0}
-.sub{position:relative;margin:8px 0 0;font-size:1.1rem;opacity:.92}
-.card{position:relative;max-width:440px;margin:-96px auto 0;width:calc(100% - 32px);background:#fff;border-radius:32px;padding:0 22px 26px;box-shadow:0 24px 60px -24px rgba(19,37,74,.35);text-align:center;display:flex;flex-direction:column;align-items:center;gap:18px}
-.icon{width:148px;height:148px;border-radius:38px;margin-top:-74px;border:6px solid #fff;box-shadow:0 20px 40px -14px rgba(7,96,109,.7)}
-.feats{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:100%}
-.feats li{background:#F2F6FB;border-radius:18px;padding:12px 6px;display:flex;flex-direction:column;align-items:center;gap:6px;font-weight:800;font-size:.9rem;line-height:1.3}
-.feats span{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;color:#fff}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:64px;border:0;border-radius:20px;font:inherit;font-weight:800;font-size:1.3rem;cursor:pointer;background:var(--brand);color:#fff;box-shadow:0 6px 0 var(--brand-d);transition:transform .12s}
-.btn:active{transform:translateY(4px);box-shadow:0 2px 0 var(--brand-d)}
-.btn:focus-visible{outline:4px solid var(--sun);outline-offset:4px}
-.btn.done{background:#1A9E50;box-shadow:0 6px 0 #11733a}
-.hint{display:none;align-items:center;gap:10px;justify-content:center;background:#FFF6DD;border:2px solid #FFD976;border-radius:16px;padding:12px 14px;font-weight:800;width:100%}
-.hint.show{display:flex}
-.hint svg{flex:none;color:#2585CC}
-.foot{text-align:center;color:var(--ink-2);font-size:.85rem;padding:22px 16px calc(22px + env(safe-area-inset-bottom))}
-.splash{display:none;position:fixed;inset:0;background:linear-gradient(160deg,#19B4C4,#07606D);color:#fff;flex-direction:column;align-items:center;justify-content:center;gap:16px}
-.splash img{width:140px;height:140px;border-radius:36px;box-shadow:0 20px 40px -14px rgba(0,0,0,.5)}
-.splash b{font-family:"Baloo Bhaijaan 2","Tajawal",sans-serif;font-size:1.8rem}
-body.launch .splash{display:flex}
-@media (prefers-reduced-motion:no-preference){.icon{animation:pop .55s cubic-bezier(.2,.9,.3,1.3) both}.splash img{animation:pulse 1.2s ease-in-out infinite}@keyframes pop{from{transform:scale(.7);opacity:0}to{transform:none;opacity:1}}@keyframes pulse{50%{transform:scale(1.06)}}}
+/*
+VOICE   مرح وواثق، كمنصات التعلّم العالمية للأطفال: جمل قصيرة، أفعال واضحة.
+IDEA    رحلة على حجارة متتابعة: كل صف حجر، وكل عمل خطوة نحو المصباح.
+PICTURE مسار متعرّج بأربعة أحجار ملوّنة (١–٤) يصعد إلى مصباح مضيء على حقل أصفر.
+COLOUR  أصفر شمسي للبطل، كحلي للحبر، وأربعة ألوان للصفوف: مرجاني، ذهبي، أخضر، أزرق.
+TYPE    لاله‌زار للعناوين العريضة، وريدكس برو للنص. LAYOUT: أشرطة بعرض الشاشة ومحتوى حتى 1240px.
+*/
+@font-face{font-family:"Lalezar";src:url(fonts/lalezar-ar.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF,U+0660-0669;font-display:swap}
+@font-face{font-family:"Lalezar";src:url(fonts/lalezar-lat.woff2) format("woff2");unicode-range:U+0000-00FF;font-display:swap}
+@font-face{font-family:"Readex";src:url(fonts/readex-ar-400.woff2) format("woff2");font-weight:400;unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF,U+0660-0669;font-display:swap}
+@font-face{font-family:"Readex";src:url(fonts/readex-ar-500.woff2) format("woff2");font-weight:500;unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF,U+0660-0669;font-display:swap}
+@font-face{font-family:"Readex";src:url(fonts/readex-ar-700.woff2) format("woff2");font-weight:700;unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF,U+0660-0669;font-display:swap}
+@font-face{font-family:"Readex";src:url(fonts/readex-lat-400.woff2) format("woff2");font-weight:400;unicode-range:U+0000-00FF;font-display:swap}
+@font-face{font-family:"Readex";src:url(fonts/readex-lat-700.woff2) format("woff2");font-weight:700;unicode-range:U+0000-00FF;font-display:swap}
+:root{
+  color-scheme:light;
+  --sun:#FFC83D;--sun-d:#F2A900;--ink:#16224F;--ink-2:#4A5578;--line:#E4E7F0;
+  --bg:#FFFFFF;--soft:#F5F6FB;--surface:#FFFFFF;
+  --g1:#FF5A4E;--g2:#F4A30B;--g3:#16A866;--g4:#2E7CF6;
+  --wa:#1FAF5A;--r:22px;--r-sm:14px;
+  --sh:0 1px 0 rgba(22,34,79,.06),0 10px 30px -12px rgba(22,34,79,.18);
+  --hero:#FFC83D;--hero-ink:#16224F;
+  --f-d:"Lalezar","Readex",system-ui,sans-serif;--f-b:"Readex",system-ui,"Segoe UI",Tahoma,sans-serif;
+}
+:root[data-theme=dark]{
+  color-scheme:dark;
+  --ink:#F2F4FF;--ink-2:#AEB6D6;--line:#2A335C;--bg:#0F1430;--soft:#151C40;--surface:#19214A;
+  --sh:0 1px 0 rgba(0,0,0,.3),0 12px 30px -12px rgba(0,0,0,.6);--hero:#141A3A;--hero-ink:#FFFFFF;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--ink:#F2F4FF;--ink-2:#AEB6D6;--line:#2A335C;--bg:#0F1430;--soft:#151C40;--surface:#19214A;--sh:0 1px 0 rgba(0,0,0,.3),0 12px 30px -12px rgba(0,0,0,.6);--hero:#141A3A;--hero-ink:#FFFFFF}}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:84px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 var(--f-b);overflow-x:clip}
+h1,h2,h3{font-family:var(--f-d);font-weight:400;line-height:1.15;margin:0;text-wrap:balance}
+p{margin:0}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+img{display:block;max-width:100%}
+:focus-visible{outline:3px solid var(--g4);outline-offset:3px;border-radius:8px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:10px 22px;border-radius:999px;border:0;font-weight:700;font-size:1rem;text-decoration:none;white-space:nowrap;transition:transform .15s,box-shadow .15s,background .15s}
+.btn:active{transform:translateY(2px)}
+.btn svg{width:20px;height:20px;flex:none}
+.b-ink{background:var(--ink);color:var(--bg);box-shadow:0 4px 0 rgba(0,0,0,.25)}
+.b-white{background:#fff;color:#16224F;box-shadow:0 4px 0 rgba(22,34,79,.18)}
+.b-wa{background:var(--wa);color:#fff;box-shadow:0 4px 0 #13833F}
+.b-line{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.b-line:hover{border-color:var(--ink)}
+.chip{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:6px 16px;border-radius:999px;border:2px solid var(--line);background:var(--surface);font-weight:500;font-size:.9375rem;white-space:nowrap}
+.chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.sec{padding:clamp(48px,7vw,88px) 0}
+.sec-h{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:28px}
+.sec-h h2{font-size:clamp(1.9rem,3.6vw,2.6rem)}
+.sec-h p{color:var(--ink-2);margin-top:6px;max-width:60ch}
 </style>
 </head>
 <body>
+<a class="sr" href="#library" style="position:absolute">تخطَّ إلى المكتبة</a>
+
+<!-- ================= الشريط العلوي ================= -->
+<style>
+.top{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:saturate(1.6) blur(12px);-webkit-backdrop-filter:saturate(1.6) blur(12px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:14px;height:72px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;flex:none}
+.brand img{width:44px;height:44px;border-radius:13px}
+.brand b{font-family:var(--f-d);font-weight:400;font-size:1.45rem;line-height:1}
+.brand small{display:block;font-size:.75rem;color:var(--ink-2);margin-top:2px}
+.nav{display:flex;gap:2px;margin-inline-start:auto}
+.nav a{padding:8px 12px;border-radius:999px;text-decoration:none;font-weight:500;font-size:.9375rem;white-space:nowrap}
+.nav a:hover{background:var(--soft)}
+.tools{display:flex;gap:8px;align-items:center;margin-inline-start:auto}
+.nav+.tools{margin-inline-start:12px}
+.ib{width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:var(--surface);display:grid;place-items:center;flex:none}
+.ib svg{width:20px;height:20px}
+.ib:hover{border-color:var(--ink)}
+.top .b-wa{min-height:44px;padding:8px 18px}
+@media (max-width:1100px){.nav{display:none}}
+@media (max-width:560px){.brand small{display:none}.top .b-wa span{display:none}.top .b-wa{width:44px;padding:0}.brand b{font-size:1.25rem}#theme-btn{display:none}}
+</style>
 <header class="top">
-  <h1>منصة خطوة ذكية التعليمية</h1>
-  <p class="sub">رياضيات وعلوم للصفوف ١–٤</p>
-  <div class="steps" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="منصة خطوة ذكية – الصفحة الرئيسية"><img src="icon-192.png" alt="" width="44" height="44"><span><b>خطوة ذكية</b><small>رياضيات وعلوم للصفوف الأولى</small></span></a>
+    <nav class="nav" aria-label="أقسام المنصة"><a href="#grades">الصفوف</a><a href="#cats">الأقسام</a><a href="#deaf">الدمج السمعي</a><a href="#strat">التعلّم النشط</a><a href="#videos">الفيديوهات</a><a href="#library">المكتبة</a></nav>
+    <div class="tools">
+      <button class="ib" id="search-btn" aria-label="البحث"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></button>
+      <button class="ib" id="theme-btn" aria-label="تبديل الوضع الليلي"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></button>
+      <button class="ib" id="install-top" aria-label="ثبّت التطبيق"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M12 7v7M9 11l3 3 3-3M10 18h4"/></svg></button>
+      <a class="btn b-wa" id="sub-top" target="_blank" rel="noopener" href="#"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8 0-1.4.7-2 1-2.3.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.5-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.1 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.6-.1 1.2z"/></svg><span>اشترك</span></a>
+    </div>
+  </div>
 </header>
-<main class="card">
-  <img class="icon" src="icon-512.png" alt="أيقونة تطبيق خطوة ذكية" width="148" height="148">
-  <ul class="feats">
-    <li><span style="background:var(--g1)"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg></span>دروس تفاعلية</li>
-    <li><span style="background:var(--g2)"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 10.5v4M5 12.5h4"/><circle cx="15.5" cy="11.5" r="1"/><circle cx="18" cy="14" r="1"/></svg></span>ألعاب تعليمية</li>
-    <li><span style="background:var(--g3)"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9.2v5.6l4.8-2.8z" fill="currentColor"/></svg></span>فيديوهات مترجمة</li>
-  </ul>
-  <button class="btn" id="go" type="button"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span id="go-t">تثبيت التطبيق</span></button>
-  <div class="hint" id="ios-hint" role="status"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M8 7l4-4 4 4"/><path d="M6 11H5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-1"/></svg><span>اضغط زر المشاركة ثم «إضافة إلى الشاشة الرئيسية»</span></div>
+
+<main id="top">
+<!-- ================= البطل: مسار الخطوات ================= -->
+<style>
+.hero{background:var(--hero);color:var(--hero-ink);position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;inset:auto 0 -1px 0;height:48px;background:var(--bg);clip-path:ellipse(60% 100% at 50% 100%)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center;padding-top:clamp(28px,5vw,64px);padding-bottom:clamp(64px,8vw,104px);position:relative;z-index:1}
+.kicker{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.55);padding:6px 14px 6px 8px;border-radius:999px;font-weight:700;font-size:.9375rem;margin-bottom:18px}
+:root[data-theme=dark] .kicker{background:rgba(255,255,255,.1)}
+.kicker i{width:26px;height:26px;border-radius:50%;background:var(--g3);color:#fff;display:grid;place-items:center;font-style:normal;font-size:.8rem}
+.hero h1{font-size:clamp(2.6rem,6.4vw,4.6rem);line-height:1.08;margin-bottom:18px}
+.hero h1 .l2{display:block;color:transparent;-webkit-text-stroke:2px var(--hero-ink)}
+.hero .lead{font-size:clamp(1.05rem,1.6vw,1.2rem);max-width:52ch;margin-bottom:26px}
+.search{display:flex;align-items:center;gap:8px;background:#fff;border-radius:999px;padding:6px 6px 6px 8px;box-shadow:0 6px 0 rgba(22,34,79,.18);max-width:560px}
+.search svg{width:22px;height:22px;color:#4A5578;flex:none;margin-inline-start:12px}
+.search input{flex:1;border:0;outline:0;background:transparent;font:500 1.0625rem var(--f-b);color:#16224F;min-height:48px;padding:0 4px}
+.search input::placeholder{color:#7A84A6}
+.search .btn{min-height:46px}
+.quick{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px;align-items:center}
+.quick span{font-weight:700;font-size:.9rem}
+.quick button{border:0;background:rgba(255,255,255,.6);padding:7px 14px;border-radius:999px;font-weight:500;font-size:.9rem;min-height:36px}
+:root[data-theme=dark] .quick button{background:rgba(255,255,255,.12)}
+.quick button:hover{background:#fff;color:#16224F}
+.hero-stats{display:flex;gap:clamp(18px,3vw,36px);margin-top:30px;flex-wrap:wrap}
+.hero-stats div{display:flex;flex-direction:column}
+.hero-stats b{font-family:var(--f-d);font-weight:400;font-size:2.1rem;line-height:1}
+.hero-stats span{font-size:.875rem;font-weight:500}
+.path{color:var(--hero-ink);position:relative;aspect-ratio:1/1;max-width:560px;width:100%;margin-inline:auto}
+.path svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.stone{cursor:pointer}
+.stone:focus-visible{outline:none}
+.stone:focus-visible .st-top{stroke:#fff;stroke-width:6}
+.stone .lift{transition:transform .2s}
+.stone:hover .lift{transform:translateY(-8px)}
+@keyframes rise{from{opacity:0;transform:translateY(40px) scale(.85)}to{opacity:1;transform:none}}
+@keyframes draw{from{stroke-dashoffset:900}to{stroke-dashoffset:0}}
+@keyframes glow{0%,100%{opacity:.55}50%{opacity:1}}
+.anim .stone{animation:rise .6s cubic-bezier(.2,1.4,.4,1) both}
+.anim .stone:nth-of-type(1){animation-delay:.15s}.anim .stone:nth-of-type(2){animation-delay:.35s}.anim .stone:nth-of-type(3){animation-delay:.55s}.anim .stone:nth-of-type(4){animation-delay:.75s}
+.anim .trail{stroke-dasharray:6 14;animation:draw 1.4s .1s ease-out both}
+.anim .bulb-glow{animation:glow 2.6s 1.2s ease-in-out infinite}
+@media (max-width:900px){.hero .wrap{grid-template-columns:1fr}.path{max-width:440px;order:2}}
+@media (max-width:600px){.hero h1 .l2{-webkit-text-stroke:1.5px var(--hero-ink)}.search .btn span{display:none}.search .btn{width:46px;padding:0}.path{max-width:360px}}
+</style>
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <span class="kicker"><i>✓</i>رياضيات وعلوم للصفوف من الأول إلى الرابع</span>
+      <h1>كل يوم خطوة<span class="l2">وكل خطوة اكتشاف</span></h1>
+      <p class="lead">دروس وألعاب وأنشطة وكتب تفاعلية، مصمَّمة لتناسب كل طفل، ومعها ركن خاص لطلبة الدمج السمعي.</p>
+      <form class="search" id="hero-search" role="search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <label class="sr" for="hq">ابحث في المنصة</label>
+        <input id="hq" type="search" placeholder="ابحث عن درس، لعبة، كتاب…" autocomplete="off">
+        <button class="btn b-ink" type="submit"><span>ابحث</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+      </form>
+      <div class="quick" id="quick"><span>جرّب:</span></div>
+      <div class="hero-stats" id="hero-stats"></div>
+    </div>
+    <div class="path anim" id="path" aria-label="اختر صفّك"></div>
+  </div>
+</section>
+
+<!-- ================= الصفوف ================= -->
+<style>
+.grades{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;align-items:end}
+.gcard{position:relative;border-radius:var(--r);color:#fff;text-decoration:none;padding:22px 20px 20px;display:flex;flex-direction:column;gap:6px;border:0;text-align:start;overflow:hidden;box-shadow:0 8px 0 color-mix(in srgb,var(--c) 70%,#000);transition:transform .2s}
+.gcard:hover{transform:translateY(-6px)}
+.gcard:nth-child(1){min-height:200px}.gcard:nth-child(2){min-height:230px}.gcard:nth-child(3){min-height:260px}.gcard:nth-child(4){min-height:290px}
+.gcard .num{font-family:var(--f-d);font-size:5.4rem;line-height:.8;position:absolute;inset-inline-end:14px;bottom:-6px;opacity:.28}
+.gcard b{font-family:var(--f-d);font-weight:400;font-size:1.7rem;line-height:1.1}
+.gcard span{font-weight:500;opacity:.95}
+.gcard .go{margin-top:auto;display:inline-flex;align-items:center;gap:6px;font-weight:700;background:rgba(255,255,255,.22);border-radius:999px;padding:6px 14px;align-self:flex-start}
+.gcard.yel{color:#16224F}
+.gcard.yel .go{background:rgba(22,34,79,.1)}
+@media (max-width:760px){.grades{grid-template-columns:repeat(2,minmax(0,1fr))}.gcard:nth-child(n){min-height:170px}}
+</style>
+<section class="sec" id="grades" style="padding-top:28px">
+  <div class="wrap">
+    <div class="sec-h"><div><h2>اختر صفّك وابدأ الرحلة</h2><p>كل صف محطة على الطريق، فيها دروسه وألعابه وكتبه.</p></div></div>
+    <div class="grades" id="grade-cards"></div>
+  </div>
+</section>
+
+<!-- ================= الأقسام ================= -->
+<style>
+.cats{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:12px}
+.cat{border:2px solid var(--line);background:var(--surface);border-radius:var(--r);padding:18px 10px 14px;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;transition:transform .15s,border-color .15s}
+.cat:hover{transform:translateY(-4px);border-color:var(--c)}
+.cat .ci{width:64px;height:64px;border-radius:20px;background:var(--c);color:#fff;display:grid;place-items:center;box-shadow:0 5px 0 color-mix(in srgb,var(--c) 65%,#000);transform:rotate(-4deg)}
+.cat:nth-child(even) .ci{transform:rotate(4deg)}
+.cat .ci svg{width:32px;height:32px}
+.cat b{font-weight:700;font-size:.9875rem;line-height:1.3}
+.cat small{color:var(--ink-2);font-size:.8125rem}
+@media (max-width:1000px){.cats{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (max-width:480px){.cats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="sec" id="cats" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-h"><div><h2>ماذا تريد اليوم؟</h2><p>ثمانية أقسام، اختر ما يناسب درسك أو لعبك.</p></div></div>
+    <div class="cats" id="cat-tiles"></div>
+  </div>
+</section>
+
+<!-- ================= البطاقات (مشتركة) ================= -->
+<style>
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:22px}
+.card{position:relative;background:var(--surface);border-radius:var(--r);box-shadow:var(--sh);display:flex;flex-direction:column;overflow:hidden;border:1px solid var(--line);transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-5px);box-shadow:0 18px 40px -16px rgba(22,34,79,.35)}
+.card .open{all:unset;cursor:pointer;display:flex;flex-direction:column;flex:1}
+.card .open:focus-visible{outline:3px solid var(--g4);outline-offset:-3px;border-radius:var(--r)}
+.cv{position:relative;aspect-ratio:16/11;background:var(--c);overflow:hidden}
+.cv img,.cv .gen-cover{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cv .tag{position:absolute;top:12px;inset-inline-start:12px;background:#fff;color:#16224F;border-radius:999px;padding:3px 12px;font-size:.8125rem;font-weight:700;box-shadow:0 2px 0 rgba(0,0,0,.12)}
+.cv .new{position:absolute;top:12px;inset-inline-end:12px;background:var(--g1);color:#fff;border-radius:999px;padding:3px 12px;font-size:.8125rem;font-weight:700}
+.cv .kind{position:absolute;bottom:10px;inset-inline-end:10px;width:40px;height:40px;border-radius:50%;background:rgba(22,34,79,.78);color:#fff;display:grid;place-items:center}
+.cv .kind svg{width:20px;height:20px}
+.cb{padding:16px 18px 6px;display:flex;flex-direction:column;gap:6px;flex:1}
+.meta{display:flex;gap:6px;flex-wrap:wrap}
+.meta span{font-size:.78rem;font-weight:700;padding:2px 10px;border-radius:999px;background:color-mix(in srgb,var(--c) 14%,transparent);color:color-mix(in srgb,var(--c) 70%,var(--ink))}
+.meta span.gr{background:color-mix(in srgb,var(--gc) 16%,transparent);color:color-mix(in srgb,var(--gc) 65%,var(--ink))}
+:root[data-theme=dark] .meta span,:root[data-theme=dark] .meta span.gr{background:rgba(255,255,255,.1);color:#E6EAFF}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .meta span{background:rgba(255,255,255,.1);color:#E6EAFF}}
+.cb h3{font-family:var(--f-b);font-weight:700;font-size:1.0625rem;line-height:1.45}
+.cb p{color:var(--ink-2);font-size:.9rem;line-height:1.6;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.cf{display:flex;align-items:center;justify-content:space-between;padding:8px 12px 14px 18px}
+.cf .act{font-weight:700;font-size:.9375rem;color:var(--c);display:inline-flex;align-items:center;gap:4px}
+:root[data-theme=dark] .cf .act{color:color-mix(in srgb,var(--c) 60%,#fff)}
+.fav{width:44px;height:44px;border-radius:50%;border:0;background:transparent;display:grid;place-items:center;color:var(--ink-2)}
+.fav svg{width:22px;height:22px}
+.fav[aria-pressed=true]{color:var(--g1)}
+.fav[aria-pressed=true] svg{fill:currentColor}
+.fav:hover{background:var(--soft)}
+.card.spot{outline:4px solid var(--sun);outline-offset:4px}
+.empty{grid-column:1/-1;text-align:center;padding:48px 16px;color:var(--ink-2)}
+.empty b{display:block;font-family:var(--f-d);font-weight:400;font-size:1.6rem;color:var(--ink);margin-bottom:6px}
+</style>
+
+<!-- ================= الجديد ================= -->
+<style>
+.rail{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(270px,1fr);gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 4px 18px;scrollbar-width:thin}
+.rail>*{scroll-snap-align:start}
+@media (min-width:1100px){.rail{grid-auto-columns:calc((100% - 60px)/4)}}
+.rail-nav{display:flex;gap:8px}
+</style>
+<section class="sec" id="new" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-h"><div><h2>جديد المنصة</h2><p>آخر ما أُضيف من دروس وألعاب ووسائل.</p></div>
+      <div class="rail-nav"><button class="ib" data-rail="new-rail" data-dir="1" aria-label="السابق"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button><button class="ib" data-rail="new-rail" data-dir="-1" aria-label="التالي"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button></div></div>
+    <div class="rail" id="new-rail" tabindex="0" aria-label="أحدث الأعمال"></div>
+  </div>
+</section>
+
+<!-- ================= ركن الدمج السمعي ================= -->
+<style>
+.band{border-radius:36px;padding:clamp(24px,4vw,48px);position:relative;overflow:hidden}
+.deaf{background:#FFE7E3;color:#16224F}
+:root[data-theme=dark] .deaf{background:#3A1E2A;color:#fff}
+.band-h{display:grid;grid-template-columns:auto minmax(0,1fr);gap:24px;align-items:center;margin-bottom:28px}
+.band-ill{width:132px;height:132px;flex:none}
+.band-h h2{font-size:clamp(1.9rem,3.6vw,2.6rem);margin-bottom:6px}
+.band-h p{max-width:62ch;font-size:1.0625rem}
+.pills{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.pills span{background:rgba(255,255,255,.7);border-radius:999px;padding:5px 14px;font-weight:700;font-size:.875rem}
+:root[data-theme=dark] .pills span{background:rgba(255,255,255,.12)}
+.strat{background:#E4F7EC;color:#16224F}
+:root[data-theme=dark] .strat{background:#12332A;color:#fff}
+@media (max-width:640px){.band-h{grid-template-columns:1fr}.band-ill{width:96px;height:96px}.band{border-radius:26px}}
+</style>
+<section class="sec" id="deaf" style="padding-top:0">
+  <div class="wrap">
+    <div class="band deaf">
+      <div class="band-h">
+        <svg class="band-ill" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="58" fill="#FF5A4E"/><path d="M42 72V42a6 6 0 0 1 12 0v22V34a6 6 0 0 1 12 0v30V38a6 6 0 0 1 12 0v28-14a6 6 0 0 1 12 0v26c0 18-12 28-27 28-11 0-18-5-24-14L30 74a6 6 0 0 1 10-7z" fill="#FFE1C7" stroke="#16224F" stroke-width="3.4" stroke-linejoin="round"/><path d="M24 34l-6-6M20 46h-8M30 24l-3-8" stroke="#fff" stroke-width="4" stroke-linecap="round"/></svg>
+        <div><h2>ركن الدمج السمعي</h2><p>أعمال تعتمد على الصورة والحركة والإشارة، بتعليمات قصيرة وأيقونات كبيرة، لطلبة الإعاقة السمعية وكل من يتعلّم بعينيه.</p>
+          <div class="pills"><span>بلا صوت ضروري</span><span>صور كبيرة وواضحة</span><span>ترجمة مكتوبة للفيديو</span></div></div>
+      </div>
+      <div class="grid" id="deaf-grid"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= التعلّم النشط ================= -->
+<section class="sec" id="strat" style="padding-top:0">
+  <div class="wrap">
+    <div class="band strat">
+      <div class="band-h">
+        <svg class="band-ill" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="58" fill="#16A866"/><path d="M44 30h14v8a5 5 0 1 0 10 0v-8h12v16h-5a5 5 0 1 0 0 10h5v20a6 6 0 0 1-6 6H60v-5a5 5 0 1 0-10 0v5H38a6 6 0 0 1-6-6V60h5a5 5 0 1 0 0-10h-5V36a6 6 0 0 1 6-6z" fill="#FFC83D" stroke="#16224F" stroke-width="3.4" stroke-linejoin="round"/></svg>
+        <div><h2>كنز التعلّم النشط</h2><p>استراتيجيات ووسائل جاهزة لكل موضوع، مع ملصقاتها وخطوات تنفيذها. تصفّحها هنا، ثم حمّلها للطباعة.</p>
+          <div class="pills"><span>لكل موضوع استراتيجيته</span><span>ملصقات للطباعة</span><span>PDF مجاني</span></div></div>
+      </div>
+      <div class="grid" id="strat-grid"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= الفيديوهات ================= -->
+<style>
+.vids{background:#16224F;color:#fff;border-radius:36px;padding:clamp(24px,4vw,48px)}
+.vids .sec-h p{color:#C9D0EE}
+.vgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:22px}
+.vcard{all:unset;cursor:pointer;display:block;border-radius:24px;overflow:hidden;background:#1F2C63;position:relative}
+.vcard:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.vcard img{width:100%;aspect-ratio:16/9;object-fit:cover;transition:transform .4s}
+.vcard:hover img{transform:scale(1.04)}
+.vcard .play{position:absolute;top:calc(50% - 60px);left:50%;transform:translate(-50%,-50%);width:76px;height:76px;border-radius:50%;background:var(--sun);color:#16224F;display:grid;place-items:center;box-shadow:0 6px 0 var(--sun-d)}
+.vcard .play svg{width:32px;height:32px;margin-inline-start:-4px}
+.vcard div{padding:16px 20px 20px}
+.vcard b{display:block;font-size:1.125rem;margin-bottom:4px}
+.vcard small{color:#C9D0EE}
+@media (max-width:640px){.vids{border-radius:26px}}
+</style>
+<section class="sec" id="videos" style="padding-top:0">
+  <div class="wrap">
+    <div class="vids">
+      <div class="sec-h"><div><h2>شاهد وتعلّم</h2><p>فيديوهات قصيرة بشخصيات محبوبة، مع ترجمة مكتوبة على الشاشة.</p></div></div>
+      <div class="vgrid" id="vid-grid"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= المكتبة ================= -->
+<style>
+.filters{position:sticky;top:72px;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);padding:12px 0;margin-bottom:18px;border-bottom:1px solid var(--line)}
+.frow{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px}
+.frow::-webkit-scrollbar{display:none}
+.frow+.frow{margin-top:10px}
+.fsel{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:10px}
+.fsel select,.fsel input{font:500 .9375rem var(--f-b);color:var(--ink);background:var(--surface);border:2px solid var(--line);border-radius:999px;min-height:44px;padding:6px 16px}
+.fsel input{flex:1;min-width:180px}
+.count{color:var(--ink-2);font-weight:500;font-size:.9375rem;margin-inline-start:auto}
+.more{display:flex;justify-content:center;margin-top:30px}
+@media (max-width:900px){.filters{top:72px}}
+</style>
+<section class="sec" id="library" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-h"><div><h2 id="lib-title">مكتبة الأعمال</h2><p id="lib-sub">كل الأعمال من جميع الصفوف.</p></div></div>
+    <div class="filters">
+      <div class="frow" id="f-grade" role="group" aria-label="الصف"></div>
+      <div class="frow" id="f-cat" role="group" aria-label="القسم"></div>
+      <div class="fsel">
+        <label class="sr" for="lq">بحث في المكتبة</label><input id="lq" type="search" placeholder="ابحث في المكتبة…">
+        <label class="sr" for="f-subj">المادة</label><select id="f-subj"><option value="all">كل المواد</option><option value="math">الرياضيات</option><option value="sci">العلوم</option></select>
+        <label class="sr" for="f-sort">الترتيب</label><select id="f-sort"><option value="new">الأحدث</option><option value="az">أبجدياً</option></select>
+        <span class="count" id="count" aria-live="polite"></span>
+      </div>
+    </div>
+    <div class="grid" id="lib-grid"></div>
+    <div class="more" id="more"></div>
+  </div>
+</section>
+
+<!-- ================= الاشتراك والتطبيق ================= -->
+<style>
+.cta{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px}
+.cta>div{border-radius:32px;padding:clamp(24px,4vw,40px);display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+.cta h2{font-size:clamp(1.7rem,3vw,2.2rem)}
+.cta .wa{background:#DDF6E6;color:#0D3B20}
+.cta .app{background:var(--sun);color:#16224F}
+:root[data-theme=dark] .cta .wa{background:#123B26;color:#E6FFF0}
+.cta .big{font-family:var(--f-d);font-size:3rem;line-height:1}
+@media (max-width:760px){.cta{grid-template-columns:1fr}}
+</style>
+<section class="sec" id="join" style="padding-top:0">
+  <div class="wrap cta">
+    <div class="wa">
+      <h2>تابع قناة «حقيبة المجال الثاني الرقمية»</h2>
+      <p>يصلك كل عمل جديد على واتساب فور نشره.</p>
+      <span class="big" id="wa-big"></span><span id="wa-lbl">متابع في القناة</span>
+      <a class="btn b-wa" id="sub-cta" target="_blank" rel="noopener" href="#">انضم إلى القناة</a>
+    </div>
+    <div class="app">
+      <h2>المنصة على جوالك</h2>
+      <p>ثبّت «خطوة ذكية» كتطبيق، تفتح بلمسة من الشاشة الرئيسية وتعمل بسرعة.</p>
+      <button class="btn b-ink" id="install-cta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>ثبّت التطبيق</button>
+    </div>
+  </div>
+</section>
 </main>
-<p class="foot">وزارة التعليم – سلطنة عُمان</p>
-<div class="splash" role="status"><img src="icon-512.png" alt="" width="140" height="140"><b>خطوة ذكية</b></div>
-<script>
-(function(){
-  var PLATFORM="https://claude.ai/artifact/GaggchswVi5sU2EU65QCd1";
-  var standalone=(window.matchMedia&&window.matchMedia("(display-mode: standalone)").matches)||window.navigator.standalone===true;
-  /* عند فتح التطبيق المثبّت من الأيقونة: شاشة البداية ثم المنصة */
-  if(standalone){document.body.classList.add("launch");setTimeout(function(){location.replace(PLATFORM);},600);return;}
-  if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch(function(){});}
-  var ua=navigator.userAgent||"",ios=/iPhone|iPad|iPod/i.test(ua)||(/Macintosh/.test(ua)&&"ontouchend" in document);
-  var deferred=null,btn=document.getElementById("go"),txt=document.getElementById("go-t"),hint=document.getElementById("ios-hint");
-  function asOpen(){txt.textContent="افتح المنصة";btn.dataset.mode="open";}
-  function asDone(){txt.textContent="تم التثبيت – افتح المنصة";btn.classList.add("done");btn.dataset.mode="open";}
-  window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();deferred=e;txt.textContent="تثبيت التطبيق";btn.dataset.mode="install";});
-  window.addEventListener("appinstalled",function(){deferred=null;asDone();});
-  btn.addEventListener("click",function(){
-    if(deferred){var d=deferred;deferred=null;d.prompt();d.userChoice.then(function(c){if(c&&c.outcome==="accepted")asDone();}).catch(function(){});return;}
-    if(btn.dataset.mode==="open"){location.href=PLATFORM;return;}
-    if(ios){hint.classList.add("show");return;}
-    location.href=PLATFORM;
-  });
-  setTimeout(function(){if(!deferred&&!ios&&btn.dataset.mode!=="install")asOpen();},3000);
-})();
-</script>
+
+<!-- ================= التذييل ================= -->
+<style>
+.foot{background:var(--soft);padding:48px 0 calc(28px + env(safe-area-inset-bottom));margin-top:20px}
+.foot .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(2,minmax(0,1fr));gap:28px}
+.foot h3{font-family:var(--f-b);font-weight:700;font-size:1rem;margin-bottom:10px}
+.foot ul{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.foot li a,.foot .lnk{display:inline-block;padding:8px 0;min-height:40px}
+.foot a,.foot .lnk{color:var(--ink-2);text-decoration:none;background:none;border:0;padding:0;font:inherit;text-align:start}
+.foot a:hover,.foot .lnk:hover{color:var(--ink);text-decoration:underline}
+.foot .who{color:var(--ink-2);margin-top:10px;font-size:.9375rem}
+.fbar{grid-column:1/-1;border-top:1px solid var(--line);padding-top:18px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--ink-2);font-size:.875rem}
+@media (max-width:700px){.foot .wrap{grid-template-columns:1fr 1fr}.foot .wrap>div:first-child{grid-column:1/-1}}
+</style>
+<footer class="foot">
+  <div class="wrap">
+    <div><a class="brand" href="#top"><img src="icon-192.png" alt="" width="44" height="44"><span><b style="color:var(--ink)">خطوة ذكية</b></span></a>
+      <p class="who">من تصميم المعلمة <b id="teacher">أ. زهرة العلوية</b><br>معلمة الرياضيات والعلوم، مدرسة الصوادر الصفوف (١-٤)</p></div>
+    <div><h3>تصفّح</h3><ul><li><a href="#grades">الصفوف</a></li><li><a href="#cats">الأقسام</a></li><li><a href="#deaf">ركن الدمج السمعي</a></li><li><a href="#strat">كنز التعلّم النشط</a></li><li><a href="#library">المكتبة</a></li></ul></div>
+    <div><h3>المنصة</h3><ul><li><a id="sub-foot" target="_blank" rel="noopener" href="#">قناة الواتساب</a></li><li><button class="lnk" id="install-foot">ثبّت التطبيق</button></li><li><button class="lnk" id="fav-foot">مفضّلتي</button></li><li><button class="lnk" id="privacy-btn">الخصوصية والاستخدام</button></li></ul></div>
+    <div class="fbar"><span>وزارة التعليم – سلطنة عُمان</span><span>© <span id="yr"></span> منصة خطوة ذكية التعليمية</span></div>
+  </div>
+</footer>
+
+<!-- ================= النوافذ ================= -->
+<style>
+.dlg{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(10,14,36,.6)}
+.dlg.on{display:flex}
+.sheet{background:var(--surface);color:var(--ink);border-radius:28px;width:min(640px,100%);max-height:calc(100dvh - 32px);overflow:auto;box-shadow:0 30px 80px rgba(0,0,0,.4);animation:pop .22s ease-out}
+@keyframes pop{from{opacity:0;transform:translateY(16px) scale(.98)}to{opacity:1;transform:none}}
+.sheet .cv{border-radius:28px 28px 0 0}
+.sb{padding:22px 24px 24px;display:flex;flex-direction:column;gap:12px}
+.sb h2{font-size:1.9rem}
+.sb .acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+.x{position:absolute;top:12px;inset-inline-end:12px;z-index:3;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.94);color:#16224F;display:grid;place-items:center;box-shadow:0 2px 0 rgba(0,0,0,.15)}
+.x svg{width:20px;height:20px}
+.sheet{position:relative}
+.share-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;border-top:1px solid var(--line);padding-top:14px;margin-top:4px}
+.share-row span{font-weight:700;font-size:.9rem;color:var(--ink-2)}
+@media (max-width:600px){.dlg{align-items:flex-end;padding:0}.sheet{border-radius:28px 28px 0 0;max-height:92dvh;width:100%}}
+/* عارض الكتب */
+.viewer{position:fixed;inset:0;z-index:120;background:#0E1230;color:#fff;display:none;flex-direction:column}
+.viewer.on{display:flex}
+.vbar{display:flex;align-items:center;gap:10px;padding:10px 14px;padding-top:calc(10px + env(safe-area-inset-top))}
+.vbar b{flex:1;font-size:1rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vbar .ib{background:rgba(255,255,255,.08);border-color:transparent;color:#fff}
+.vstage{flex:1;display:flex;align-items:center;justify-content:center;gap:12px;padding:8px 12px;min-height:0;touch-action:pan-y}
+.vstage .pg{height:100%;max-height:100%;width:auto;max-width:min(100%,92vw);object-fit:contain;border-radius:8px;background:#fff;box-shadow:0 20px 50px rgba(0,0,0,.5)}
+.vstage.two .pg{max-width:46vw}
+.vfoot{display:flex;align-items:center;justify-content:center;gap:14px;padding:12px;padding-bottom:calc(12px + env(safe-area-inset-bottom))}
+.vfoot .ib{width:52px;height:52px;background:var(--sun);color:#16224F;border:0}
+.vfoot .ib:disabled{opacity:.35}
+.vfoot span{min-width:96px;text-align:center;font-weight:700}
+.vfoot input[type=range]{width:min(40vw,320px);accent-color:var(--sun)}
+.player{width:min(960px,100%);background:#000;border-radius:20px;overflow:hidden}
+.player video{width:100%;display:block;max-height:80dvh}
+.toast{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);background:#16224F;color:#fff;padding:12px 20px;border-radius:999px;font-weight:700;z-index:200;opacity:0;pointer-events:none;transition:opacity .2s}
+.toast.on{opacity:1}
+.steps{margin:0;padding-inline-start:20px;display:grid;gap:6px}
+</style>
+<div class="dlg" id="dlg" role="dialog" aria-modal="true" aria-labelledby="dlg-t"><div class="sheet" id="sheet"></div></div>
+<div class="viewer" id="viewer" role="dialog" aria-modal="true" aria-label="عارض الكتاب">
+  <div class="vbar"><button class="ib" id="v-close" aria-label="إغلاق"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button><b id="v-title"></b><a class="ib" id="v-dl" aria-label="تحميل PDF" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></a></div>
+  <div class="vstage" id="v-stage"></div>
+  <div class="vfoot"><button class="ib" id="v-prev" aria-label="الصفحة السابقة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button><span id="v-num"></span><label class="sr" for="v-range">انتقل إلى صفحة</label><input type="range" id="v-range" min="1" value="1"><button class="ib" id="v-next" aria-label="الصفحة التالية"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button></div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="js/covers.js"></script>
+<script src="js/app.js"></script>
 </body>
 </html>
