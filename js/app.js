@@ -56,7 +56,13 @@ function today(){var d=new Date();return d.getFullYear()+"-"+String(d.getMonth()
 function isNew(i){if(!i.date)return false;var a=new Date(i.date+"T00:00:00"),b=new Date(today()+"T00:00:00");return (b-a)/864e5<=14;}
 function gradeOf(i){return i.grade?GRADES[i.grade-1]:null;}
 function kind(i){if(i.video)return "video";if(i.pages&&i.pages.list&&i.pages.list.length)return "book";if(i.url&&/^https:\/\/|\.html$/.test(i.url))return "link";if(i.file)return "file";return "none";}
-function actLabel(i){var k=kind(i);if(k=="video")return "شاهد الفيديو";if(k=="book")return i.cat=="strat"?"تصفّح":"تصفّح الكتاب";return (CAT[i.cat]||CATS[0]).a;}
+function actLabel(i){var k=kind(i);if(k=="video")return "شاهد الفيديو";if(k=="book")return i.cat=="books"?"تصفّح الكتاب":(i.cat=="strat"?"تصفّح":"استعرض الشرائح");return (CAT[i.cat]||CATS[0]).a;}
+/* نوع الملف المرفق: العروض تُحمّل بامتدادها الأصلي، والكتب PDF */
+function fileExt(p){var m=/\.([a-z0-9]+)$/i.exec(p||"");return m?m[1].toLowerCase():"pdf";}
+function fileLabel(p){var e=fileExt(p);return e=="pdf"?"تحميل PDF":"تحميل العرض ("+e.toUpperCase()+")";}
+function fileDl(i){return (i.fileName||i.title)+"."+fileExt(i.file);}
+/* وحدة الترقيم: صفحة للكتب والوسائل، وشريحة للعروض والألعاب والأنشطة */
+function unitOf(i){return (i.cat=="books"||i.cat=="strat")?"صفحة":"شريحة";}
 function toast(m){var t=$("toast");t.textContent=m;t.classList.add("on");clearTimeout(toast.h);toast.h=setTimeout(function(){t.classList.remove("on");},2200);}
 function link(i){return SITE_URL+"#w-"+i.id;}
 function waLink(){var u=DATA.site.wa||"";return /^https:\/\//.test(u)?u:"#";}
@@ -218,12 +224,12 @@ function openItem(id,push){
   if(k=="video")acts+='<button class="btn b-ink" data-play="'+esc(i.id)+'">'+ico("play",20)+'شاهد الفيديو</button>';
   if(k=="book")acts+='<button class="btn b-ink" data-book="'+esc(i.id)+'">'+ico("book",20)+actLabel(i)+'</button>';
   if(k=="link")acts+='<a class="btn b-ink" href="'+esc(i.url)+'" target="_blank" rel="noopener">'+ico("ext",20)+actLabel(i)+'</a>';
-  if(i.file)acts+='<a class="btn b-line" href="'+esc(i.file)+'" download="'+esc((i.fileName||i.title)+".pdf")+'">'+ico("dl",20)+'تحميل PDF</a>';
+  if(i.file)acts+='<a class="btn b-line" href="'+esc(i.file)+'" download="'+esc(fileDl(i))+'">'+ico("dl",20)+fileLabel(i.file)+'</a>';
   var msg="«"+i.title+"» من منصة خطوة ذكية التعليمية\n"+link(i);
   openDlg('<div class="cv" style="--c:'+c.c+'">'+coverHTML(i)+'</div><div class="sb">'+
     '<div class="meta" style="--c:'+c.c+';--gc:'+(g?g.c:"#16224F")+'"><span>'+c.t+'</span><span class="gr">'+(g?g.t:"لكل الصفوف")+'</span>'+(i.subj&&i.subj!="gen"?'<span class="gr">'+SUBJ[i.subj]+'</span>':"")+(i.deaf?'<span class="gr" style="--gc:#FF5A4E">الدمج السمعي</span>':"")+'</div>'+
     '<h2 id="dlg-t">'+esc(i.title)+'</h2><p style="color:var(--ink-2)">'+esc(i.desc||"")+'</p>'+
-    (i.pages&&i.pages.n?'<p style="font-weight:700">'+AR(i.pages.n)+' صفحة</p>':"")+
+    (i.pages&&i.pages.n?'<p style="font-weight:700">'+AR(i.pages.n)+' '+unitOf(i)+'</p>':"")+
     '<div class="acts">'+(acts||'<span style="color:var(--ink-2)">سيتوفر قريباً.</span>')+'</div>'+
     '<div class="share-row"><span>شارك:</span><a class="btn b-wa" style="min-height:44px;padding:8px 16px" href="https://wa.me/?text='+encodeURIComponent(msg)+'" target="_blank" rel="noopener">'+WA_SVG+'واتساب</a><button class="btn b-line" style="min-height:44px;padding:8px 16px" data-copy="'+esc(i.id)+'">'+ico("copy",18)+'نسخ الرابط</button>'+
     (navigator.share?'<button class="btn b-line" style="min-height:44px;padding:8px 16px" data-nshare="'+esc(i.id)+'">'+ico("share",18)+'مشاركة</button>':"")+'</div></div>');
@@ -239,9 +245,9 @@ var V={i:null,p:1,two:false};
 function vPages(){return V.i.pages.list;}
 function vStep(){return V.two?2:1;}
 function vRender(){
-  var L=vPages(),n=L.length,p=V.p;
-  var html='<img class="pg" src="'+esc(L[p-1])+'" alt="صفحة '+AR(p)+'">';
-  if(V.two&&p+1<=n)html='<img class="pg" src="'+esc(L[p-1])+'" alt="صفحة '+AR(p)+'"><img class="pg" src="'+esc(L[p])+'" alt="صفحة '+AR(p+1)+'">';
+  var L=vPages(),n=L.length,p=V.p,u=unitOf(V.i);
+  var html='<img class="pg" src="'+esc(L[p-1])+'" alt="'+u+' '+AR(p)+'">';
+  if(V.two&&p+1<=n)html='<img class="pg" src="'+esc(L[p-1])+'" alt="'+u+' '+AR(p)+'"><img class="pg" src="'+esc(L[p])+'" alt="'+u+' '+AR(p+1)+'">';
   var st=$("v-stage");st.className="vstage"+(V.two?" two":"");st.innerHTML=html;
   $("v-num").textContent=AR(p)+(V.two&&p+1<=n?"–"+AR(p+1):"")+" / "+AR(n);
   $("v-range").max=n;$("v-range").value=p;
@@ -250,9 +256,11 @@ function vRender(){
 }
 function openBook(id){
   var i=BY[id];if(!i)return;closeDlg();
-  V.i=i;V.p=1;V.two=innerWidth>900&&innerWidth>innerHeight;
+  /* صفحتان معًا للكتب الطولية فقط؛ شرائح العرض العرضية تُعرض واحدة واحدة */
+  var portrait=!(i.pages&&i.pages.ar)||i.pages.ar<1;
+  V.i=i;V.p=1;V.two=portrait&&innerWidth>900&&innerWidth>innerHeight;
   $("v-title").textContent=i.title;
-  var dl=$("v-dl");if(i.file){dl.hidden=false;dl.href=i.file;dl.setAttribute("download",(i.fileName||i.title)+".pdf");}else dl.hidden=true;
+  var dl=$("v-dl");if(i.file){dl.hidden=false;dl.href=i.file;dl.setAttribute("download",fileDl(i));dl.setAttribute("aria-label",fileLabel(i.file));}else dl.hidden=true;
   $("viewer").classList.add("on");document.body.style.overflow="hidden";vRender();$("v-close").focus();
 }
 function vGo(d){var n=vPages().length;V.p=Math.max(1,Math.min(n,V.p+d*vStep()));if(V.two&&V.p%2==0&&d<0)V.p=Math.max(1,V.p-1);vRender();}
