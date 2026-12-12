@@ -55,7 +55,7 @@ function saveFav(){try{localStorage.setItem("khatwa-fav",JSON.stringify(FAV));}c
 function today(){var d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
 function isNew(i){if(!i.date)return false;var a=new Date(i.date+"T00:00:00"),b=new Date(today()+"T00:00:00");return (b-a)/864e5<=14;}
 function gradeOf(i){return i.grade?GRADES[i.grade-1]:null;}
-function kind(i){if(i.video)return "video";if(i.pages&&i.pages.list&&i.pages.list.length)return "book";if(i.url&&/^https:\/\//.test(i.url))return "link";if(i.file)return "file";return "none";}
+function kind(i){if(i.video)return "video";if(i.pages&&i.pages.list&&i.pages.list.length)return "book";if(i.url&&/^https:\/\/|\.html$/.test(i.url))return "link";if(i.file)return "file";return "none";}
 function actLabel(i){var k=kind(i);if(k=="video")return "شاهد الفيديو";if(k=="book")return i.cat=="strat"?"تصفّح":"تصفّح الكتاب";return (CAT[i.cat]||CATS[0]).a;}
 function toast(m){var t=$("toast");t.textContent=m;t.classList.add("on");clearTimeout(toast.h);toast.h=setTimeout(function(){t.classList.remove("on");},2200);}
 function link(i){return SITE_URL+"#w-"+i.id;}
