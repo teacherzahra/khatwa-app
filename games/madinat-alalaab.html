@@ -1,0 +1,1234 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>مدينة الألعاب — ألعاب دروسي التعليمية</title>
+<meta name="description" content="مدينة الألعاب: كل الألعاب التعليمية المستخرجة من دروس وعروض منصة خطوة ذكية، تُلعب مباشرة في صفحة واحدة.">
+<style>
+@font-face{font-family:"Lalezar";src:url(../fonts/lalezar-ar.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF,U+0660-0669;font-display:swap}
+@font-face{font-family:"Lalezar";src:url(../fonts/lalezar-lat.woff2) format("woff2");unicode-range:U+0000-00FF;font-display:swap}
+@font-face{font-family:"Readex";src:url(../fonts/readex-ar-400.woff2) format("woff2");font-weight:400;unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF,U+0660-0669;font-display:swap}
+@font-face{font-family:"Readex";src:url(../fonts/readex-lat-400.woff2) format("woff2");font-weight:400;unicode-range:U+0000-00FF;font-display:swap}
+@font-face{font-family:"Readex";src:url(../fonts/readex-ar-700.woff2) format("woff2");font-weight:700;unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF,U+0660-0669;font-display:swap}
+@font-face{font-family:"Readex";src:url(../fonts/readex-lat-700.woff2) format("woff2");font-weight:700;unicode-range:U+0000-00FF;font-display:swap}
+:root{
+  --cream:#FFF7E8; --cream2:#FFEFD4;
+  --blue:#1F6FEB; --blue-d:#11407F; --blue-l:#E8F1FE;
+  --green:#28A86B; --green-d:#1A7A4C; --green-l:#E7F7EF;
+  --peach:#FFD9B8; --peach-d:#E8762F; --salmon:#FF8A73;
+  --gold:#FFC93C; --purple:#8E6BF0; --ink:#20303F; --line:#E7DCC6;
+  --f-d:"Lalezar",system-ui,sans-serif; --f-b:"Readex",system-ui,sans-serif;
+  --r:20px; --sh:0 6px 0 rgba(17,64,127,.12), 0 14px 28px rgba(17,64,127,.12);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  font-family:var(--f-b); color:var(--ink); background:var(--cream);
+  background-image:radial-gradient(circle at 12% 8%,#FFE7C2 0 22%,transparent 23%),
+                   radial-gradient(circle at 88% 4%,#DDEEFF 0 18%,transparent 19%),
+                   radial-gradient(circle at 92% 80%,#E3F6EA 0 20%,transparent 21%);
+  background-attachment:fixed; min-height:100vh; line-height:1.7;
+}
+.wrap{max-width:1180px;margin:0 auto;padding:16px 14px 70px}
+/* ====== الترويسة ====== */
+header.hero{position:relative;margin:10px 0 18px;padding:22px 18px 18px;border-radius:28px;
+  background:linear-gradient(160deg,#FFFDF7,#FFF2DC);border:3px solid #fff;box-shadow:var(--sh);overflow:hidden}
+header.hero:after{content:"";position:absolute;inset:6px;border:2px dashed #FFD9B8;border-radius:22px;pointer-events:none}
+.hero-row{display:flex;align-items:center;gap:14px;justify-content:center;flex-wrap:wrap;position:relative;z-index:2}
+.hero h1{font-family:var(--f-d);font-size:clamp(28px,6vw,52px);margin:0;color:var(--blue-d);
+  text-shadow:2px 2px 0 #fff, 4px 4px 0 rgba(31,111,235,.18);letter-spacing:.5px}
+.hero .sub{font-size:clamp(13px,2.6vw,17px);color:var(--peach-d);font-weight:700;margin-top:2px;text-align:center}
+.hero .chip{display:inline-block;background:var(--blue-l);color:var(--blue-d);border:2px solid var(--blue);
+  border-radius:999px;padding:3px 14px;font-size:12px;font-weight:700;margin-bottom:6px}
+.char{width:clamp(64px,14vw,104px);height:auto;filter:drop-shadow(0 6px 10px rgba(0,0,0,.18))}
+.hero-note{text-align:center;margin:12px auto 0;max-width:760px;font-size:14px;color:#4A5B6B;position:relative;z-index:2}
+/* ====== شريط التعزيز ====== */
+.bar{position:sticky;top:0;z-index:60;display:flex;gap:10px;align-items:center;justify-content:space-between;
+  background:rgba(255,253,247,.94);backdrop-filter:blur(8px);border:2px solid var(--line);border-radius:999px;
+  padding:7px 12px;margin:0 0 16px;box-shadow:0 4px 14px rgba(0,0,0,.06);flex-wrap:wrap}
+.stars{font-weight:700;color:var(--peach-d);font-size:15px;white-space:nowrap}
+.batt{display:flex;align-items:center;gap:8px;min-width:150px;flex:1}
+.batt-shell{position:relative;flex:1;height:20px;border:3px solid var(--green-d);border-radius:7px;background:#fff;overflow:hidden}
+.batt-shell:after{content:"";position:absolute;left:-7px;top:5px;width:5px;height:8px;background:var(--green-d);border-radius:0 3px 3px 0}
+.batt-fill{height:100%;width:0;background:repeating-linear-gradient(90deg,var(--green) 0 10px,#35C47E 10px 20px);transition:width .5s}
+.batt-txt{font-size:12px;font-weight:700;color:var(--green-d);min-width:42px}
+/* ====== الفلاتر ====== */
+.filters{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:0 0 18px}
+.fbtn{font-family:var(--f-b);font-weight:700;font-size:14px;cursor:pointer;border:2px solid var(--blue);
+  background:#fff;color:var(--blue-d);border-radius:999px;padding:7px 16px;transition:.15s}
+.fbtn:hover{transform:translateY(-2px)}
+.fbtn.on{background:var(--blue);color:#fff;box-shadow:0 4px 0 var(--blue-d)}
+.fbtn.sci{border-color:var(--green);color:var(--green-d)} .fbtn.sci.on{background:var(--green);color:#fff;box-shadow:0 4px 0 var(--green-d)}
+/* ====== شبكة البطاقات ====== */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px}
+.card{background:#fff;border:3px solid #fff;border-radius:var(--r);box-shadow:var(--sh);overflow:hidden;
+  display:flex;flex-direction:column;transition:.18s;position:relative}
+.card:hover{transform:translateY(-4px)}
+.card .top{padding:14px 14px 10px;background:linear-gradient(135deg,var(--blue-l),#fff);position:relative}
+.card.sci .top{background:linear-gradient(135deg,var(--green-l),#fff)}
+.card .ico{font-size:34px;line-height:1}
+.card h3{font-family:var(--f-d);font-size:21px;margin:6px 0 2px;color:var(--blue-d);letter-spacing:.3px}
+.card.sci h3{color:var(--green-d)}
+.card .tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.tag{font-size:11px;font-weight:700;border-radius:999px;padding:2px 9px;background:var(--peach);color:#7A3C10}
+.tag.g{background:var(--green-l);color:var(--green-d);border:1px solid var(--green)}
+.tag.b{background:var(--blue-l);color:var(--blue-d);border:1px solid var(--blue)}
+.card .body{padding:0 14px 14px;display:flex;flex-direction:column;gap:9px;flex:1}
+.card .desc{font-size:13.5px;color:#43515F;margin:0}
+.sep{height:3px;background:repeating-linear-gradient(90deg,var(--salmon) 0 12px,transparent 12px 20px);border-radius:3px;margin:2px 0}
+.card .topic{font-size:12.5px;color:#5A4632;background:var(--cream2);border-radius:12px;padding:7px 10px}
+.card .topic b{color:var(--peach-d)}
+.card .src{font-size:11.5px;color:#7a8794}
+.play{margin-top:auto;font-family:var(--f-d);font-size:19px;letter-spacing:.5px;cursor:pointer;border:0;border-radius:14px;
+  padding:9px 10px;color:#fff;background:var(--blue);box-shadow:0 4px 0 var(--blue-d);transition:.12s}
+.play:active{transform:translateY(3px);box-shadow:0 1px 0 var(--blue-d)}
+.card.sci .play{background:var(--green);box-shadow:0 4px 0 var(--green-d)}
+.ribbon{position:absolute;left:10px;top:10px;font-size:11px;font-weight:700;background:var(--gold);color:#6B4A00;border-radius:999px;padding:2px 10px}
+/* ====== نافذة اللعبة ====== */
+.modal{position:fixed;inset:0;z-index:100;display:none;background:rgba(17,32,48,.55);backdrop-filter:blur(3px)}
+.modal.on{display:flex;align-items:flex-start;justify-content:center;padding:10px;overflow:auto}
+.sheet{background:var(--cream);border:4px solid #fff;border-radius:24px;box-shadow:0 20px 50px rgba(0,0,0,.3);
+  width:min(900px,100%);margin:auto;overflow:hidden}
+.sheet-head{display:flex;align-items:center;gap:10px;justify-content:space-between;padding:12px 14px;
+  background:linear-gradient(135deg,#FFFDF7,#FFF0D8);border-bottom:3px solid var(--line);position:sticky;top:0;z-index:5}
+.sheet-head h2{font-family:var(--f-d);font-size:clamp(19px,4.4vw,27px);margin:0;color:var(--blue-d)}
+.xbtn{cursor:pointer;border:0;background:var(--salmon);color:#fff;font-size:20px;font-weight:700;width:38px;height:38px;
+  border-radius:50%;box-shadow:0 3px 0 #D1543C;flex:none}
+.xbtn:active{transform:translateY(2px);box-shadow:0 1px 0 #D1543C}
+.stage{padding:14px;min-height:260px}
+.q{font-size:clamp(16px,3.6vw,21px);font-weight:700;text-align:center;margin:4px 0 12px;color:var(--blue-d)}
+.hintline{text-align:center;font-size:13px;color:#6B7A88;margin:-6px 0 12px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;max-width:640px;margin:0 auto}
+.opt{cursor:pointer;font-family:var(--f-b);font-weight:700;font-size:17px;background:#fff;border:3px solid var(--blue);
+  color:var(--blue-d);border-radius:16px;padding:14px 8px;transition:.12s;box-shadow:0 4px 0 rgba(31,111,235,.3)}
+.opt:hover{transform:translateY(-2px)}
+.opt.ok{background:var(--green);border-color:var(--green-d);color:#fff;box-shadow:0 4px 0 var(--green-d)}
+.opt.no{background:#FFE3DD;border-color:var(--salmon);color:#A33B26}
+.opt[disabled]{cursor:default;opacity:.95}
+.prog{display:flex;gap:6px;justify-content:center;margin:0 0 12px}
+.dot{width:12px;height:12px;border-radius:50%;background:#E3D8C2;border:2px solid #fff}
+.dot.on{background:var(--gold)} .dot.good{background:var(--green)} .dot.bad{background:var(--salmon)}
+.panel{background:#fff;border:3px solid var(--line);border-radius:18px;padding:14px;margin:0 auto;max-width:720px}
+.center{text-align:center}
+.btn{cursor:pointer;font-family:var(--f-d);font-size:18px;border:0;border-radius:14px;padding:9px 20px;color:#fff;
+  background:var(--green);box-shadow:0 4px 0 var(--green-d);letter-spacing:.4px}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--green-d)}
+.btn.b2{background:var(--blue);box-shadow:0 4px 0 var(--blue-d)}
+.btn.b3{background:var(--purple);box-shadow:0 4px 0 #5F41B8}
+.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;align-items:center}
+.win{text-align:center;padding:10px}
+.win .big{font-family:var(--f-d);font-size:clamp(26px,6vw,40px);color:var(--green-d);margin:6px 0}
+/* عناصر الألعاب */
+.bins{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:12px}
+.bin{min-height:120px;border:4px dashed var(--blue);border-radius:18px;background:#fff;padding:8px;text-align:center;transition:.15s}
+.bin.hot{background:var(--blue-l);transform:scale(1.02)}
+.bin h4{margin:2px 0 6px;font-family:var(--f-d);font-size:18px;color:var(--blue-d)}
+.bin .slot{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.tile{cursor:grab;background:#fff;border:3px solid var(--peach);border-radius:14px;padding:7px 11px;font-weight:700;
+  font-size:15px;box-shadow:0 3px 0 rgba(232,118,47,.25);user-select:none}
+.tile.sel{border-color:var(--gold);box-shadow:0 0 0 4px rgba(255,201,60,.4)}
+.tile .em{font-size:22px;display:block;line-height:1.1}
+.tray{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;min-height:62px;background:#FFFDF7;
+  border:3px solid var(--line);border-radius:16px;padding:9px}
+.sky{position:relative;height:330px;background:linear-gradient(#CDEBFF,#EAF7FF 70%,#E9F7EF);border:3px solid #fff;
+  border-radius:18px;overflow:hidden}
+.bal{position:absolute;cursor:pointer;transition:transform .15s}
+.bal:hover{transform:scale(1.07)}
+.bal .num{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:700;
+  font-size:19px;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.35);padding-bottom:12px}
+.mcards{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;max-width:560px;margin:0 auto}
+@media(max-width:520px){.mcards{grid-template-columns:repeat(3,1fr)}}
+.mc{aspect-ratio:1/1;border-radius:14px;border:3px solid var(--blue);background:var(--blue);color:#fff;
+  display:flex;align-items:center;justify-content:center;font-weight:700;font-size:clamp(14px,3.6vw,20px);cursor:pointer;
+  box-shadow:0 4px 0 var(--blue-d);transition:.15s}
+.mc.open{background:#fff;color:var(--blue-d)}
+.mc.done{background:var(--green-l);border-color:var(--green);color:var(--green-d);box-shadow:none;cursor:default}
+.steps{display:flex;flex-direction:column;gap:8px;max-width:520px;margin:0 auto}
+.step{display:flex;align-items:center;gap:10px;background:#fff;border:3px solid var(--line);border-radius:14px;padding:8px 10px;font-weight:700}
+.step .mv{display:flex;flex-direction:column;gap:3px;margin-inline-start:auto}
+.step .mv button{cursor:pointer;border:0;background:var(--blue-l);color:var(--blue-d);border-radius:8px;width:30px;height:22px;font-weight:700}
+.wheel-wrap{position:relative;width:min(320px,86vw);margin:0 auto;aspect-ratio:1/1}
+.wheel{width:100%;height:100%;transition:transform 3.4s cubic-bezier(.17,.67,.17,1)}
+.needle{position:absolute;top:-6px;left:50%;transform:translateX(-50%);font-size:30px;filter:drop-shadow(0 2px 2px rgba(0,0,0,.3))}
+.scorebox{display:flex;gap:10px;justify-content:center;margin-bottom:10px;flex-wrap:wrap}
+.team{border:3px solid var(--line);border-radius:14px;padding:6px 14px;background:#fff;font-weight:700;min-width:120px;text-align:center}
+.team.on{border-color:var(--gold);box-shadow:0 0 0 4px rgba(255,201,60,.3)}
+.coinrow{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.coin{cursor:pointer;border:3px solid #C9A227;background:radial-gradient(circle at 35% 30%,#FFE9A8,#E9C341);
+  border-radius:50%;width:66px;height:66px;font-weight:700;font-size:13px;color:#6B4A00;display:flex;align-items:center;
+  justify-content:center;text-align:center;box-shadow:0 4px 0 #B8911F;line-height:1.15}
+.coin.note{border-radius:10px;width:86px;height:56px;background:linear-gradient(135deg,#D6F0DC,#A8DCB8);border-color:#2F8A52;color:#1A5B34}
+.coin:active{transform:translateY(3px);box-shadow:0 1px 0 #B8911F}
+.gridbox{display:grid;gap:2px;justify-content:center;margin:0 auto}
+.cell{width:26px;height:26px;background:#fff;border:1px solid #CFE1F5}
+.cell.on{background:var(--blue);border-color:var(--blue-d)}
+.cell.edge{background:var(--peach)}
+table.tally{border-collapse:collapse;margin:0 auto;background:#fff}
+table.tally td,table.tally th{border:2px solid var(--line);padding:6px 12px;font-weight:700;text-align:center}
+.toast{position:fixed;left:50%;transform:translateX(-50%) translateY(-120%);top:14px;z-index:200;background:var(--green);
+  color:#fff;font-weight:700;padding:10px 20px;border-radius:999px;box-shadow:0 8px 20px rgba(0,0,0,.25);transition:.3s;font-size:16px}
+.toast.show{transform:translateX(-50%) translateY(0)}
+.toast.bad{background:var(--salmon)}
+.conf{position:fixed;inset:0;pointer-events:none;z-index:210;overflow:hidden}
+.cf{position:absolute;width:10px;height:16px;border-radius:2px;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(720deg);opacity:.2}}
+footer.sig{margin-top:30px;text-align:center}
+footer.sig .band{display:inline-block;background:linear-gradient(135deg,var(--blue),var(--blue-d));color:#fff;
+  border-radius:999px;padding:9px 22px;font-weight:700;font-size:14px;box-shadow:var(--sh)}
+footer.sig .sm{font-size:12px;color:#7a8794;margin-top:8px}
+.count{text-align:center;font-weight:700;color:var(--blue-d);margin:-6px 0 14px;font-size:14px}
+</style>
+</head>
+<body>
+<div class="conf" id="conf"></div>
+<div class="toast" id="toast"></div>
+<div class="wrap">
+<header class="hero">
+  <div class="hero-row">
+    <img class="char" alt="سعيد" src="data:image/webp;base64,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">
+    <div style="text-align:center">
+      <span class="chip">سلطنة عُمان · وزارة التعليم</span>
+      <h1>مدينة الألعاب 🎡</h1>
+      <div class="sub">ملاهي المعرفة · كل الألعاب التعليمية المستخرجة من دروسي وعروضي التفاعلية في مكان واحد</div>
+    </div>
+    <img class="char" alt="شمسة" src="data:image/webp;base64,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">
+  </div>
+  <p class="hero-note">اختاري اللعبة من البطاقات، واضغطي <b>العب</b> لتبدأ مباشرةً داخل الصفحة.
+  تحت كل لعبة وصفها وموضوعها والدرس الذي خرجت منه. ✨</p>
+</header>
+
+<div class="bar">
+  <div class="stars">⭐ نجومي: <span id="starCount">٠</span></div>
+  <div class="batt">
+    <div class="batt-shell"><div class="batt-fill" id="battFill"></div></div>
+    <span class="batt-txt" id="battPct">٠٪</span>
+  </div>
+  <div class="stars" style="color:var(--blue-d)">🎮 ألعاب أنجزتها: <span id="doneCount">٠</span></div>
+</div>
+
+<div class="filters" id="filters"></div>
+<div class="count" id="count"></div>
+<div class="grid" id="grid"></div>
+
+<footer class="sig">
+  <div class="band">تصميم زهرة العلوية — مدرسة الصوادر الصفوف (١-٤)</div>
+  <div class="sm">المديرية العامة للتعليم لمحافظة الظاهرة</div>
+</footer>
+</div>
+
+<div class="modal" id="modal">
+  <div class="sheet">
+    <div class="sheet-head">
+      <h2 id="gTitle">—</h2>
+      <button class="xbtn" id="gClose" aria-label="إغلاق">✕</button>
+    </div>
+    <div class="stage" id="stage"></div>
+  </div>
+</div>
+<script>
+/* ============================================================
+   مدينة الألعاب — محرّك الألعاب
+   تصميم زهرة العلوية — مدرسة الصوادر الصفوف (١-٤)
+   ============================================================ */
+const AR = n => String(n).replace(/\d/g, d => "٠١٢٣٤٥٦٧٨٩"[d]);
+const shuffle = a => { a = a.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; };
+const el = (t,c,h) => { const d=document.createElement(t); if(c) d.className=c; if(h!=null) d.innerHTML=h; return d; };
+
+let stars = 0, doneGames = {};
+const starEl=document.getElementById('starCount'), battFill=document.getElementById('battFill'),
+      battPct=document.getElementById('battPct'), doneEl=document.getElementById('doneCount');
+
+function award(n=1){
+  stars += n; starEl.textContent = AR(stars);
+  const pct = Math.min(100, Math.round(stars/40*100));
+  battFill.style.width = pct+'%'; battPct.textContent = AR(pct)+'٪';
+  if(pct===100) toast('بطاريتك ممتلئة! أنتِ بطلة 🏅');
+}
+const PRAISE=['أحسنت! 🌟','ممتاز! 👏','رائع جدًا! 🎉','عبقري! 🧠','إجابة صحيحة! ✅','بطل! 🏅'];
+const AGAIN =['حاول مرة أخرى 💪','قريب جدًا، فكّر ثانية 🤔','لا بأس، أعد المحاولة 🔁'];
+let tT; const toastEl=document.getElementById('toast');
+function toast(m,good=true){ toastEl.textContent=m; toastEl.className='toast show'+(good?'':' bad');
+  clearTimeout(tT); tT=setTimeout(()=>toastEl.className='toast',1400); }
+function confetti(){
+  const box=document.getElementById('conf'), cols=['#FFC93C','#28A86B','#1F6FEB','#FF8A73','#8E6BF0','#FF5FA2'];
+  for(let i=0;i<40;i++){ const d=el('div','cf'); d.style.left=Math.random()*100+'vw'; d.style.top='-20px';
+    d.style.background=cols[i%cols.length]; d.style.animationDelay=(Math.random()*.4)+'s';
+    d.style.animationDuration=(1.1+Math.random()*.9)+'s'; box.appendChild(d); setTimeout(()=>d.remove(),2400); }
+}
+function good(){ confetti(); toast(PRAISE[Math.floor(Math.random()*PRAISE.length)],true); award(1); }
+function bad(){ toast(AGAIN[Math.floor(Math.random()*AGAIN.length)],false); }
+
+/* ===== نافذة اللعبة ===== */
+const modal=document.getElementById('modal'), stage=document.getElementById('stage'), gTitle=document.getElementById('gTitle');
+document.getElementById('gClose').onclick=closeGame;
+modal.addEventListener('click',e=>{ if(e.target===modal) closeGame(); });
+document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&modal.classList.contains('on')) closeGame(); });
+function closeGame(){ modal.classList.remove('on'); stage.innerHTML=''; document.body.style.overflow=''; }
+function openGame(id){
+  const g = GAMES.find(x=>x.id===id); if(!g) return;
+  gTitle.textContent = g.icon+' '+g.name;
+  stage.innerHTML=''; modal.classList.add('on'); document.body.style.overflow='hidden';
+  modal.scrollTop=0;
+  ENGINES[g.engine](stage, g);
+}
+function finishGame(id){
+  if(!doneGames[id]){ doneGames[id]=1; doneEl.textContent=AR(Object.keys(doneGames).length);
+    const c=document.querySelector('[data-card="'+id+'"]');
+    if(c && !c.querySelector('.ribbon')) c.appendChild(el('div','ribbon','✓ أنجزتها'));
+  }
+}
+function winScreen(host, msg, g, retry){
+  const w=el('div','win');
+  w.innerHTML='<div style="font-size:52px">🏆</div><div class="big">'+msg+'</div>'+
+    '<p style="color:#5A6B7A;margin:2px 0 12px">'+(g.win||'أكملتِ اللعبة بنجاح!')+'</p>';
+  const r=el('div','row');
+  const b1=el('button','btn','🔄 العب مرة أخرى'); b1.onclick=retry;
+  const b2=el('button','btn b2','🏠 رجوع للألعاب'); b2.onclick=closeGame;
+  r.append(b1,b2); w.appendChild(r); host.innerHTML=''; host.appendChild(w);
+  confetti(); finishGame(g.id);
+}
+function headerQ(host,text,hint){
+  host.appendChild(el('div','q',text));
+  if(hint) host.appendChild(el('div','hintline','💡 '+hint));
+}
+function dots(host,n,i){
+  const d=el('div','prog'); for(let k=0;k<n;k++){ const o=el('div','dot'+(k<i?' good':k===i?' on':'')); d.appendChild(o);} host.appendChild(d); return d;
+}
+/* ============================================================
+   المحرّكات العامة
+   ============================================================ */
+const ENGINES = {};
+
+/* ---------- 1) أسئلة متتابعة (اختيار من متعدد) ---------- */
+ENGINES.quiz = function(host, g){
+  let i=0, score=0;
+  const items = g.shuffleItems===false ? g.items.slice() : shuffle(g.items);
+  function render(){
+    host.innerHTML='';
+    if(i>=items.length){ return winScreen(host,'نتيجتك '+AR(score)+' من '+AR(items.length),g,()=>{i=0;score=0;render();}); }
+    const it=items[i];
+    dots(host, items.length, i);
+    headerQ(host, it.q, it.hint);
+    if(it.pic) host.appendChild(el('div','center',it.pic));
+    const box=el('div','opts');
+    const order = shuffle(it.opts.map((o,k)=>({o,k})));
+    order.forEach(({o,k})=>{
+      const b=el('button','opt',o);
+      b.onclick=()=>{
+        if(b.disabled) return;
+        [...box.children].forEach(c=>c.disabled=true);
+        if(k===it.a){ b.classList.add('ok'); good(); score++; }
+        else { b.classList.add('no'); bad();
+          [...box.children].forEach(c=>{ if(c.textContent===it.opts[it.a]) c.classList.add('ok'); }); }
+        if(it.why){ const w=el('div','panel center','💬 '+it.why); w.style.marginTop='12px'; host.appendChild(w); }
+        const nx=el('div','row'); const nb=el('button','btn', i===items.length-1?'🏁 النتيجة':'التالي ◀');
+        nb.onclick=()=>{ i++; render(); }; nx.appendChild(nb); nx.style.marginTop='12px'; host.appendChild(nx);
+      };
+      box.appendChild(b);
+    });
+    host.appendChild(box);
+  }
+  render();
+};
+
+/* ---------- 2) التصنيف (سحب أو نقر) ---------- */
+ENGINES.sort = function(host, g){
+  let left = shuffle(g.items), placed=0, picked=null;
+  host.innerHTML='';
+  headerQ(host, g.q || 'صنّف كل بطاقة في مكانها الصحيح', 'اسحب البطاقة إلى الصندوق، أو انقر البطاقة ثم انقر الصندوق.');
+  const tray=el('div','tray'); host.appendChild(tray);
+  const bins=el('div','bins'); host.appendChild(bins);
+  g.bins.forEach((b,bi)=>{
+    const d=el('div','bin'); d.dataset.bi=bi;
+    d.innerHTML='<h4>'+(b.emoji||'')+' '+b.name+'</h4>';
+    const slot=el('div','slot'); d.appendChild(slot);
+    d.addEventListener('dragover',e=>{e.preventDefault(); d.classList.add('hot');});
+    d.addEventListener('dragleave',()=>d.classList.remove('hot'));
+    d.addEventListener('drop',e=>{ e.preventDefault(); d.classList.remove('hot');
+      const id=e.dataTransfer.getData('text/plain'); drop(id,bi,slot); });
+    d.addEventListener('click',()=>{ if(picked!=null) drop(picked,bi,slot); });
+    bins.appendChild(d);
+  });
+  left.forEach((it,k)=>{
+    const t=el('div','tile','<span class="em">'+(it.em||'🔹')+'</span>'+it.t);
+    t.draggable=true; t.dataset.k=k;
+    t.addEventListener('dragstart',e=>e.dataTransfer.setData('text/plain',String(k)));
+    t.addEventListener('click',e=>{ e.stopPropagation();
+      if(picked===String(k)){ picked=null; t.classList.remove('sel'); return; }
+      tray.querySelectorAll('.tile').forEach(x=>x.classList.remove('sel'));
+      picked=String(k); t.classList.add('sel'); });
+    tray.appendChild(t);
+  });
+  function drop(k,bi,slot){
+    const it=left[k]; const t=tray.querySelector('[data-k="'+k+'"]');
+    if(!it||!t) return;
+    if(it.bin===bi){
+      t.classList.remove('sel'); t.draggable=false; t.style.borderColor='var(--green)';
+      t.style.boxShadow='0 3px 0 rgba(26,122,76,.3)'; t.style.pointerEvents='none';
+      slot.appendChild(t); picked=null; placed++; good();
+      if(placed===left.length) setTimeout(()=>winScreen(host,'صنّفتِ كل البطاقات!',g,()=>ENGINES.sort(host,g)),700);
+    } else { bad(); t.animate([{transform:'translateX(0)'},{transform:'translateX(-8px)'},{transform:'translateX(8px)'},{transform:'translateX(0)'}],{duration:260}); }
+  }
+};
+
+/* ---------- 3) فرقعة البالونات ---------- */
+ENGINES.pop = function(host, g){
+  let r=0;
+  const COLS=['#FF6B8A','#4FB3FF','#67D58B','#FFB03A','#B07CF0','#FF8A73'];
+  function round(){
+    host.innerHTML='';
+    if(r>=g.rounds.length) return winScreen(host,'فرقعتِ كل البالونات الصحيحة!',g,()=>{r=0;round();});
+    const R=g.rounds[r];
+    dots(host,g.rounds.length,r);
+    headerQ(host,R.q,g.hint||'انقر البالونات الصحيحة فقط، وانتبه للبالونات الخاطئة!');
+    const sky=el('div','sky'); host.appendChild(sky);
+    let need=R.good.length, got=0;
+    const all=shuffle(R.good.map(v=>({v,ok:true})).concat(R.bad.map(v=>({v,ok:false}))));
+    all.forEach((b,k)=>{
+      const x = 4 + (k%5)*19 + Math.random()*4, y = 6 + Math.floor(k/5)*31 + Math.random()*5;
+      const d=el('div','bal');
+      d.style.cssText='left:'+x+'%;top:'+y+'%;width:58px;height:74px';
+      d.innerHTML='<svg viewBox="0 0 58 74" width="58" height="74"><ellipse cx="29" cy="28" rx="25" ry="28" fill="'+COLS[k%6]+'"/>'+
+        '<ellipse cx="21" cy="18" rx="7" ry="9" fill="#fff" opacity=".35"/>'+
+        '<path d="M29 56 L25 62 L33 62 Z" fill="'+COLS[k%6]+'"/><path d="M29 62 q6 6 0 12" stroke="#8a6a3a" fill="none" stroke-width="2"/></svg>'+
+        '<div class="num">'+b.v+'</div>';
+      d.onclick=()=>{
+        if(d.dataset.dead) return; d.dataset.dead='1';
+        if(b.ok){ got++; good(); d.style.transition='.25s'; d.style.transform='scale(1.5)'; d.style.opacity='0';
+          setTimeout(()=>d.remove(),250);
+          if(got===need){ r++; setTimeout(round,600); } }
+        else { bad(); d.dataset.dead=''; d.animate([{transform:'rotate(0)'},{transform:'rotate(-12deg)'},{transform:'rotate(12deg)'},{transform:'rotate(0)'}],{duration:300}); }
+      };
+      sky.appendChild(d);
+    });
+  }
+  round();
+};
+
+/* ---------- 4) الذاكرة / المزاوجة ---------- */
+ENGINES.pair = function(host, g){
+  host.innerHTML='';
+  headerQ(host, g.q||'اقلب بطاقتين متطابقتين', 'لكل بطاقة شريك واحد فقط — ركّز وتذكّر مكانها.');
+  const cards=[]; g.pairs.forEach((p,i)=>{ cards.push({t:p[0],p:i}); cards.push({t:p[1],p:i}); });
+  const deck=shuffle(cards);
+  const box=el('div','mcards'); host.appendChild(box);
+  let open=[], lock=false, done=0;
+  deck.forEach(c=>{
+    const d=el('div','mc','؟');
+    d.onclick=()=>{
+      if(lock||d.classList.contains('open')||d.classList.contains('done')) return;
+      d.classList.add('open'); d.textContent=c.t; open.push({d,c});
+      if(open.length===2){
+        lock=true;
+        if(open[0].c.p===open[1].c.p){
+          open.forEach(o=>{o.d.classList.remove('open');o.d.classList.add('done');});
+          open=[]; lock=false; done++; good();
+          if(done===g.pairs.length) setTimeout(()=>winScreen(host,'طابقتِ كل البطاقات!',g,()=>ENGINES.pair(host,g)),650);
+        } else { bad(); setTimeout(()=>{ open.forEach(o=>{o.d.classList.remove('open');o.d.textContent='؟';}); open=[]; lock=false; },800); }
+      }
+    };
+    box.appendChild(d);
+  });
+};
+
+/* ---------- 5) ترتيب الخطوات ---------- */
+ENGINES.order = function(host, g){
+  let cur = shuffle(g.steps.map((s,i)=>({s,i})));
+  if(cur.every((o,k)=>o.i===k)) cur=cur.reverse();
+  host.innerHTML='';
+  headerQ(host, g.q||'رتّب الخطوات ترتيباً صحيحاً', 'استخدم السهمين لتحريك الخطوة لأعلى أو لأسفل، ثم اضغط «تحقّق».');
+  const list=el('div','steps'); host.appendChild(list);
+  function draw(){
+    list.innerHTML='';
+    cur.forEach((o,k)=>{
+      const d=el('div','step','<span style="font-family:var(--f-d);color:var(--blue-d);font-size:19px">'+AR(k+1)+'</span><span>'+o.s+'</span>');
+      const mv=el('div','mv');
+      const up=el('button',null,'▲'), dn=el('button',null,'▼');
+      up.onclick=()=>{ if(k>0){ [cur[k-1],cur[k]]=[cur[k],cur[k-1]]; draw(); } };
+      dn.onclick=()=>{ if(k<cur.length-1){ [cur[k+1],cur[k]]=[cur[k],cur[k+1]]; draw(); } };
+      mv.append(up,dn); d.appendChild(mv); list.appendChild(d);
+    });
+  }
+  draw();
+  const r=el('div','row'); r.style.marginTop='12px';
+  const b=el('button','btn','✅ تحقّق من الترتيب');
+  b.onclick=()=>{
+    const ok=cur.every((o,k)=>o.i===k);
+    if(ok) winScreen(host,'ترتيب صحيح تماماً!',g,()=>ENGINES.order(host,g));
+    else { bad(); let right=0; cur.forEach((o,k)=>{ if(o.i===k) right++; });
+      toast('عدد الخطوات في مكانها الصحيح: '+AR(right)+' من '+AR(cur.length),false); }
+  };
+  r.appendChild(b); host.appendChild(r);
+};
+
+/* ---------- 6) عجلة الأسئلة ---------- */
+ENGINES.wheel = function(host, g){
+  host.innerHTML='';
+  headerQ(host, g.q||'أدر العجلة واستخرج سؤالك', 'العجلة تختار الدرس، ثم أجب عن سؤاله.');
+  const wrap=el('div','wheel-wrap'); wrap.innerHTML='<div class="needle">🔻</div>';
+  const n=g.items.length, COLS=['#1F6FEB','#28A86B','#FF8A73','#FFC93C','#8E6BF0','#4FB3FF','#E8762F','#35C47E'];
+  let svg='<svg class="wheel" id="wh" viewBox="0 0 200 200">';
+  for(let k=0;k<n;k++){
+    const a0=(k*360/n-90)*Math.PI/180, a1=((k+1)*360/n-90)*Math.PI/180;
+    const x0=100+96*Math.cos(a0), y0=100+96*Math.sin(a0), x1=100+96*Math.cos(a1), y1=100+96*Math.sin(a1);
+    svg+='<path d="M100 100 L'+x0.toFixed(1)+' '+y0.toFixed(1)+' A96 96 0 0 1 '+x1.toFixed(1)+' '+y1.toFixed(1)+' Z" fill="'+COLS[k%8]+'" stroke="#fff" stroke-width="2"/>';
+    const am=((k+0.5)*360/n-90)*Math.PI/180;
+    svg+='<text x="'+(100+62*Math.cos(am)).toFixed(1)+'" y="'+(100+62*Math.sin(am)).toFixed(1)+'" fill="#fff" font-size="13" font-weight="700" text-anchor="middle" dominant-baseline="middle">'+AR(k+1)+'</text>';
+  }
+  svg+='<circle cx="100" cy="100" r="16" fill="#fff" stroke="#E7DCC6" stroke-width="3"/></svg>';
+  wrap.innerHTML+=svg; host.appendChild(wrap);
+  const legend=el('div','panel'); legend.style.marginTop='12px';
+  legend.innerHTML = g.items.map((it,k)=>'<div style="font-size:13px"><b style="color:var(--blue-d)">'+AR(k+1)+'.</b> '+(it.topic||'سؤال')+'</div>').join('');
+  host.appendChild(legend);
+  const r=el('div','row'); r.style.marginTop='12px';
+  const spin=el('button','btn b3','🎡 أدر العجلة');
+  let turns=0, asked={};
+  spin.onclick=()=>{
+    if(Object.keys(asked).length>=n) return winScreen(host,'أجبتِ عن كل أسئلة العجلة!',g,()=>ENGINES.wheel(host,g));
+    let k; do { k=Math.floor(Math.random()*n); } while(asked[k]);
+    turns++; const deg = turns*1440 + (360 - (k*360/n) - 180/n);
+    const wh=document.getElementById('wh'); wh.style.transform='rotate('+deg+'deg)';
+    spin.disabled=true;
+    setTimeout(()=>{
+      asked[k]=1; spin.disabled=false;
+      const it=g.items[k];
+      const p=el('div','panel'); p.style.marginTop='12px';
+      p.appendChild(el('div','q',it.q));
+      const box=el('div','opts');
+      shuffle(it.opts.map((o,j)=>({o,j}))).forEach(({o,j})=>{
+        const b=el('button','opt',o);
+        b.onclick=()=>{ [...box.children].forEach(c=>c.disabled=true);
+          if(j===it.a){ b.classList.add('ok'); good(); } else { b.classList.add('no'); bad();
+            [...box.children].forEach(c=>{ if(c.textContent===it.opts[it.a]) c.classList.add('ok'); }); } };
+        box.appendChild(b);
+      });
+      p.appendChild(box);
+      const old=host.querySelector('.panel.qbox'); if(old) old.remove();
+      p.classList.add('qbox'); host.appendChild(p); p.scrollIntoView({behavior:'smooth',block:'nearest'});
+    },3500);
+  };
+  r.appendChild(spin); host.appendChild(r);
+};
+
+/* ---------- 7) سباق الفريقين ---------- */
+ENGINES.race = function(host, g){
+  let i=0, sc=[0,0], turn=0;
+  const items=shuffle(g.items);
+  function render(){
+    host.innerHTML='';
+    if(i>=items.length){
+      const msg = sc[0]===sc[1] ? 'تعادل رائع! '+AR(sc[0])+' — '+AR(sc[1])
+        : 'فاز '+(sc[0]>sc[1]?g.teams[0]:g.teams[1])+' بنتيجة '+AR(Math.max(...sc))+' — '+AR(Math.min(...sc));
+      return winScreen(host,msg,g,()=>{i=0;sc=[0,0];turn=0;render();});
+    }
+    const box=el('div','scorebox');
+    g.teams.forEach((t,k)=>{ const d=el('div','team'+(turn===k?' on':''),'<div>'+t+'</div><div style="font-family:var(--f-d);font-size:24px;color:var(--blue-d)">'+AR(sc[k])+'</div>'); box.appendChild(d); });
+    host.appendChild(box);
+    dots(host,items.length,i);
+    const it=items[i];
+    headerQ(host, it.q, 'الدور الآن على: '+g.teams[turn]);
+    const opts=el('div','opts');
+    shuffle(it.opts.map((o,k)=>({o,k}))).forEach(({o,k})=>{
+      const b=el('button','opt',o);
+      b.onclick=()=>{
+        [...opts.children].forEach(c=>c.disabled=true);
+        if(k===it.a){ b.classList.add('ok'); sc[turn]++; good(); }
+        else { b.classList.add('no'); bad();
+          [...opts.children].forEach(c=>{ if(c.textContent===it.opts[it.a]) c.classList.add('ok'); }); }
+        setTimeout(()=>{ i++; turn=1-turn; render(); },1100);
+      };
+      opts.appendChild(b);
+    });
+    host.appendChild(opts);
+  }
+  render();
+};
+/* ============================================================
+   المحرّكات الخاصة (أدوات تفاعلية)
+   ============================================================ */
+
+/* ---------- لوحة المنازل: كوّن العدد ---------- */
+ENGINES.place = function(host, g){
+  let r=0;
+  function round(){
+    host.innerHTML='';
+    if(r>=g.numbers.length) return winScreen(host,'كوّنتِ كل الأعداد!',g,()=>{r=0;round();});
+    const N=g.numbers[r], h=Math.floor(N/100), t=Math.floor(N%100/10), o=N%10;
+    let ch=0, ct=0, co=0;
+    dots(host,g.numbers.length,r);
+    headerQ(host,'كوّن العدد: <span style="font-family:var(--f-d);font-size:1.5em;color:var(--peach-d)">'+AR(N)+'</span>',
+      'أضف لوحات المئات وأعمدة العشرات ومكعبات الآحاد حتى يكتمل العدد.');
+    const p=el('div','panel');
+    p.innerHTML='<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;text-align:center">'+
+      ['مئات','عشرات','آحاد'].map((n,k)=>'<div><h4 style="margin:0;font-family:var(--f-d);font-size:19px;color:var(--blue-d)">'+n+'</h4>'+
+        '<div id="vw'+k+'" style="min-height:64px;display:flex;flex-wrap:wrap;gap:3px;justify-content:center;padding:6px 0"></div>'+
+        '<div class="row" style="gap:6px"><button class="btn b2" data-a="'+k+'" style="font-size:16px;padding:4px 14px">+</button>'+
+        '<button class="btn" data-m="'+k+'" style="font-size:16px;padding:4px 14px;background:var(--salmon);box-shadow:0 4px 0 #D1543C">−</button></div></div>').join('')+
+      '</div><div class="sep" style="margin:12px 0"></div><div class="center" style="font-size:19px;font-weight:700">'+
+      'العدد الآن: <span id="now" style="font-family:var(--f-d);font-size:1.5em;color:var(--blue-d)">٠</span></div>';
+    host.appendChild(p);
+    const BLK=['<span style="display:inline-block;width:26px;height:26px;background:#1F6FEB;border:2px solid #11407F;border-radius:3px"></span>',
+               '<span style="display:inline-block;width:9px;height:26px;background:#28A86B;border:2px solid #1A7A4C;border-radius:3px"></span>',
+               '<span style="display:inline-block;width:9px;height:9px;background:#FF8A73;border:2px solid #D1543C;border-radius:2px"></span>'];
+    function draw(){
+      [ch,ct,co].forEach((v,k)=>{ document.getElementById('vw'+k).innerHTML = BLK[k].repeat(v); });
+      const val=ch*100+ct*10+co; document.getElementById('now').textContent=AR(val);
+      if(val===N && ch===h && ct===t && co===o){ good();
+        setTimeout(()=>{ r++; round(); },900); }
+    }
+    p.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{ const k=+b.dataset.a;
+      if(k===0&&ch<9)ch++; if(k===1&&ct<9)ct++; if(k===2&&co<9)co++; draw(); });
+    p.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{ const k=+b.dataset.m;
+      if(k===0&&ch>0)ch--; if(k===1&&ct>0)ct--; if(k===2&&co>0)co--; draw(); });
+    draw();
+  }
+  round();
+};
+
+/* ---------- الساعة: اقرأ الوقت ---------- */
+function clockSVG(h,m,size){
+  const ha=(h%12)*30 + m*0.5, ma=m*6;
+  return '<svg viewBox="0 0 200 200" width="'+size+'" height="'+size+'">'+
+   '<circle cx="100" cy="100" r="94" fill="#fff" stroke="#11407F" stroke-width="7"/>'+
+   '<circle cx="100" cy="100" r="86" fill="#FFFDF7" stroke="#FFD9B8" stroke-width="3"/>'+
+   Array.from({length:12},(_,i)=>{ const a=(i*30-90)*Math.PI/180;
+     return '<text x="'+(100+70*Math.cos(a)).toFixed(1)+'" y="'+(100+70*Math.sin(a)).toFixed(1)+
+     '" font-size="20" font-weight="700" fill="#11407F" text-anchor="middle" dominant-baseline="middle">'+AR(i===0?12:i)+'</text>'; }).join('')+
+   Array.from({length:60},(_,i)=>{ const a=(i*6-90)*Math.PI/180, r1=i%5===0?82:86;
+     return '<line x1="'+(100+r1*Math.cos(a)).toFixed(1)+'" y1="'+(100+r1*Math.sin(a)).toFixed(1)+'" x2="'+(100+88*Math.cos(a)).toFixed(1)+
+     '" y2="'+(100+88*Math.sin(a)).toFixed(1)+'" stroke="#9BB4CE" stroke-width="'+(i%5===0?3:1.4)+'"/>'; }).join('')+
+   '<line x1="100" y1="100" x2="'+(100+46*Math.cos((ha-90)*Math.PI/180)).toFixed(1)+'" y2="'+(100+46*Math.sin((ha-90)*Math.PI/180)).toFixed(1)+
+   '" stroke="#11407F" stroke-width="9" stroke-linecap="round"/>'+
+   '<line x1="100" y1="100" x2="'+(100+68*Math.cos((ma-90)*Math.PI/180)).toFixed(1)+'" y2="'+(100+68*Math.sin((ma-90)*Math.PI/180)).toFixed(1)+
+   '" stroke="#E8762F" stroke-width="6" stroke-linecap="round"/>'+
+   '<circle cx="100" cy="100" r="8" fill="#FF8A73" stroke="#fff" stroke-width="3"/></svg>';
+}
+ENGINES.clock = function(host, g){
+  let r=0, score=0; const N=6;
+  const mins=[0,15,30,45,10,20,40,5,25,35,50,55];
+  function fmt(h,m){ return AR(h)+':'+AR(String(m).padStart(2,'0')); }
+  function round(){
+    host.innerHTML='';
+    if(r>=N) return winScreen(host,'نتيجتك '+AR(score)+' من '+AR(N),g,()=>{r=0;score=0;round();});
+    const h=1+Math.floor(Math.random()*12), m=mins[Math.floor(Math.random()*(r<3?4:mins.length))];
+    dots(host,N,r);
+    headerQ(host,'كم الساعة الآن؟','العقرب القصير يشير للساعات، والطويل يشير للدقائق.');
+    host.appendChild(el('div','center',clockSVG(h,m,Math.min(240,window.innerWidth*0.6))));
+    const wrong=new Set(); while(wrong.size<3){ const hh=1+Math.floor(Math.random()*12), mm=mins[Math.floor(Math.random()*mins.length)];
+      if(!(hh===h&&mm===m)) wrong.add(fmt(hh,mm)); }
+    const right=fmt(h,m), opts=shuffle([right,...wrong]);
+    const box=el('div','opts'); box.style.marginTop='12px';
+    opts.forEach(o=>{ const b=el('button','opt',o);
+      b.onclick=()=>{ [...box.children].forEach(c=>c.disabled=true);
+        if(o===right){ b.classList.add('ok'); good(); score++; } else { b.classList.add('no'); bad();
+          [...box.children].forEach(c=>{ if(c.textContent===right) c.classList.add('ok'); }); }
+        setTimeout(()=>{ r++; round(); },1100); };
+      box.appendChild(b); });
+    host.appendChild(box);
+  }
+  round();
+};
+
+/* ---------- الميزان: وازن الكتلة ---------- */
+ENGINES.balance = function(host, g){
+  let r=0;
+  const W=[{g:100,t:'١٠٠ جم'},{g:200,t:'٢٠٠ جم'},{g:500,t:'٥٠٠ جم'},{g:1000,t:'١ كجم'}];
+  function round(){
+    host.innerHTML='';
+    if(r>=g.objects.length) return winScreen(host,'وازنتِ كل الأشياء!',g,()=>{r=0;round();});
+    const ob=g.objects[r]; let put=0;
+    dots(host,g.objects.length,r);
+    headerQ(host,'وازن كتلة: '+ob.em+' <b>'+ob.t+'</b> = '+ob.show,'أضف الصنجات حتى تتساوى الكفّتان. (١ كجم = ١٠٠٠ جم)');
+    const p=el('div','panel center');
+    p.innerHTML='<svg viewBox="0 0 320 150" width="100%" style="max-width:380px"><g id="bm">'+
+      '<line x1="160" y1="30" x2="160" y2="120" stroke="#8a6a3a" stroke-width="7"/>'+
+      '<rect x="120" y="120" width="80" height="12" rx="5" fill="#8a6a3a"/>'+
+      '<line id="beam" x1="40" y1="30" x2="280" y2="30" stroke="#11407F" stroke-width="8" stroke-linecap="round"/>'+
+      '<g id="panL"><line x1="60" y1="30" x2="60" y2="62" stroke="#9BB4CE" stroke-width="3"/><path d="M30 62 h60 l-12 22 h-36 z" fill="#FFD9B8" stroke="#E8762F" stroke-width="3"/><text x="60" y="80" font-size="20" text-anchor="middle">'+ob.em+'</text></g>'+
+      '<g id="panR"><line x1="260" y1="30" x2="260" y2="62" stroke="#9BB4CE" stroke-width="3"/><path d="M230 62 h60 l-12 22 h-36 z" fill="#E7F7EF" stroke="#28A86B" stroke-width="3"/><text id="rtxt" x="260" y="80" font-size="13" font-weight="700" text-anchor="middle" fill="#1A7A4C">٠</text></g>'+
+      '</g></svg>'+
+      '<div class="center" style="font-weight:700;margin:6px 0">في الكفّة: <span id="sum" style="color:var(--green-d)">٠ جم</span></div>';
+    host.appendChild(p);
+    const row=el('div','row'); row.style.marginTop='8px';
+    W.forEach(w=>{ const b=el('button','btn b2',w.t); b.style.fontSize='16px';
+      b.onclick=()=>{ put+=w.g; upd(); }; row.appendChild(b); });
+    const cl=el('button','btn','↺ أفرغ الكفّة'); cl.style.background='var(--salmon)'; cl.style.boxShadow='0 4px 0 #D1543C';
+    cl.style.fontSize='16px'; cl.onclick=()=>{ put=0; upd(); }; row.appendChild(cl);
+    host.appendChild(row);
+    function upd(){
+      const txt = put>=1000 ? AR((put/1000).toFixed(put%1000?1:0))+' كجم' : AR(put)+' جم';
+      document.getElementById('sum').textContent = txt;
+      document.getElementById('rtxt').textContent = put? AR(put) : '٠';
+      const diff=Math.max(-14,Math.min(14,(put-ob.gm)/60));
+      document.getElementById('beam').setAttribute('y1',String(30+diff));
+      document.getElementById('beam').setAttribute('y2',String(30-diff));
+      if(put===ob.gm){ good(); setTimeout(()=>{ r++; round(); },1000); }
+      else if(put>ob.gm+0.001){ bad(); }
+    }
+    upd();
+  }
+  round();
+};
+
+/* ---------- العملات العُمانية: كوّن المبلغ ---------- */
+ENGINES.coins = function(host, g){
+  let r=0;
+  const MON=[{v:5,t:'٥ بيسة',c:'coin'},{v:10,t:'١٠ بيسة',c:'coin'},{v:25,t:'٢٥ بيسة',c:'coin'},{v:50,t:'٥٠ بيسة',c:'coin'},
+             {v:100,t:'١٠٠ بيسة',c:'coin note'},{v:200,t:'٢٠٠ بيسة',c:'coin note'},{v:500,t:'٥٠٠ بيسة',c:'coin note'},{v:1000,t:'١ ريال',c:'coin note'}];
+  function fmtR(b){ const ry=Math.floor(b/1000), bz=String(b%1000).padStart(3,'0'); return AR(ry)+'٫'+AR(bz)+' ر.ع'; }
+  function round(){
+    host.innerHTML='';
+    if(r>=g.amounts.length) return winScreen(host,'كوّنتِ كل المبالغ!',g,()=>{r=0;round();});
+    const target=g.amounts[r]; let sum=0;
+    dots(host,g.amounts.length,r);
+    headerQ(host,'كوّن المبلغ: <span style="color:var(--peach-d);font-family:var(--f-d);font-size:1.4em">'+fmtR(target)+'</span>',
+      '١ ريال = ١٠٠٠ بيسة. اضغط النقود لتجمع المبلغ تماماً.');
+    const p=el('div','panel center');
+    p.innerHTML='<div style="font-weight:700;font-size:18px">المجموع: <span id="sum" style="color:var(--green-d);font-family:var(--f-d);font-size:1.3em">'+fmtR(0)+'</span></div>'+
+      '<div class="sep" style="margin:10px 0"></div><div class="coinrow" id="cr"></div>';
+    host.appendChild(p);
+    const cr=p.querySelector('#cr');
+    MON.forEach(m=>{ const d=el('div',m.c,m.t); d.onclick=()=>{ sum+=m.v; upd(); }; cr.appendChild(d); });
+    const row=el('div','row'); row.style.marginTop='10px';
+    const cl=el('button','btn','↺ ابدأ من جديد'); cl.style.background='var(--salmon)'; cl.style.boxShadow='0 4px 0 #D1543C';
+    cl.style.fontSize='16px'; cl.onclick=()=>{ sum=0; upd(); }; row.appendChild(cl); host.appendChild(row);
+    function upd(){
+      p.querySelector('#sum').textContent=fmtR(sum);
+      if(sum===target){ good(); setTimeout(()=>{ r++; round(); },1000); }
+      else if(sum>target){ bad(); toast('تجاوزتِ المبلغ، ابدأ من جديد',false); sum=0; setTimeout(upd,400); }
+    }
+  }
+  round();
+};
+
+/* ---------- الشبكة: المحيط والمساحة ---------- */
+ENGINES.grid = function(host, g){
+  let r=0, score=0;
+  function round(){
+    host.innerHTML='';
+    if(r>=g.shapes.length) return winScreen(host,'نتيجتك '+AR(score)+' من '+AR(g.shapes.length),g,()=>{r=0;score=0;round();});
+    const s=g.shapes[r], ask=s.ask;
+    const ans = ask==='area' ? s.w*s.h : 2*(s.w+s.h);
+    dots(host,g.shapes.length,r);
+    headerQ(host, ask==='area' ? 'كم مساحة هذا الشكل؟ (بالمربعات)' : 'كم محيط هذا الشكل؟ (بالوحدات)',
+      ask==='area' ? 'المساحة = عدد المربعات داخل الشكل = الطول × العرض.' : 'المحيط = مجموع أطوال الأضلاع من حولها.');
+    const box=el('div','gridbox'); box.style.gridTemplateColumns='repeat('+s.w+',26px)';
+    for(let i=0;i<s.w*s.h;i++){ const c=el('div','cell');
+      const row=Math.floor(i/s.w), col=i%s.w;
+      if(ask==='per' && (row===0||col===0||row===s.h-1||col===s.w-1)) c.classList.add('edge'); else if(ask==='area') c.classList.add('on');
+      box.appendChild(c); }
+    const holder=el('div','center'); holder.appendChild(box); host.appendChild(holder);
+    host.appendChild(el('div','center','<span style="font-size:13px;color:#6B7A88">الطول '+AR(s.w)+' وحدات · العرض '+AR(s.h)+' وحدات</span>'));
+    const wrong=new Set(); while(wrong.size<3){ const d=ans+[-4,-2,-1,1,2,3,4,6][Math.floor(Math.random()*8)]; if(d>0&&d!==ans) wrong.add(d); }
+    const opts=shuffle([ans,...wrong]);
+    const ob=el('div','opts'); ob.style.marginTop='12px';
+    opts.forEach(o=>{ const b=el('button','opt',AR(o));
+      b.onclick=()=>{ [...ob.children].forEach(c=>c.disabled=true);
+        if(o===ans){ b.classList.add('ok'); good(); score++; } else { b.classList.add('no'); bad();
+          [...ob.children].forEach(c=>{ if(c.textContent===AR(ans)) c.classList.add('ok'); }); }
+        setTimeout(()=>{ r++; round(); },1100); };
+      ob.appendChild(b); });
+    host.appendChild(ob);
+  }
+  round();
+};
+
+/* ---------- خط الأعداد: التقريب والأعداد السالبة ---------- */
+ENGINES.numline = function(host, g){
+  let r=0, score=0;
+  function round(){
+    host.innerHTML='';
+    if(r>=g.items.length) return winScreen(host,'نتيجتك '+AR(score)+' من '+AR(g.items.length),g,()=>{r=0;score=0;round();});
+    const it=g.items[r];
+    dots(host,g.items.length,r);
+    headerQ(host,it.q,it.hint||'انقر العلامة الصحيحة على خط الأعداد.');
+    const n=it.ticks.length, W=640, pad=34, step=(W-2*pad)/(n-1);
+    let svg='<svg viewBox="0 0 '+W+' 120" width="100%" style="max-width:660px"><line x1="'+pad+'" y1="70" x2="'+(W-pad)+'" y2="70" stroke="#11407F" stroke-width="5"/>';
+    it.ticks.forEach((t,k)=>{ const x=pad+k*step;
+      svg+='<g class="tk" data-v="'+t+'" style="cursor:pointer"><line x1="'+x+'" y1="56" x2="'+x+'" y2="84" stroke="#11407F" stroke-width="4"/>'+
+        '<circle cx="'+x+'" cy="70" r="16" fill="transparent"/>'+
+        '<text x="'+x+'" y="106" font-size="17" font-weight="700" fill="#11407F" text-anchor="middle">'+AR(t)+'</text></g>'; });
+    if(it.mark!=null){ const i=it.ticks.findIndex(t=>t>it.mark), lo=i<=0?0:i-1;
+      const frac=(it.mark-it.ticks[lo])/((it.ticks[lo+1]??it.ticks[lo])-it.ticks[lo]||1);
+      const x=pad+(lo+frac)*step;
+      svg+='<g><path d="M'+x+' 44 l-9 -16 h18 z" fill="#FF8A73"/><text x="'+x+'" y="24" font-size="18" font-weight="700" fill="#E8762F" text-anchor="middle">'+AR(it.mark)+'</text></g>'; }
+    svg+='</svg>';
+    const holder=el('div','center',svg); host.appendChild(holder);
+    let answered=false;
+    holder.querySelectorAll('.tk').forEach(t=>{
+      t.onclick=()=>{ if(answered) return; answered=true;
+        const v=+t.dataset.v;
+        if(v===it.a){ t.querySelector('line').setAttribute('stroke','#28A86B'); t.querySelector('text').setAttribute('fill','#1A7A4C'); good(); score++; }
+        else { t.querySelector('line').setAttribute('stroke','#FF8A73'); bad();
+          holder.querySelectorAll('.tk').forEach(o=>{ if(+o.dataset.v===it.a){ o.querySelector('line').setAttribute('stroke','#28A86B'); o.querySelector('text').setAttribute('fill','#1A7A4C'); } }); }
+        setTimeout(()=>{ r++; round(); },1200); };
+    });
+  }
+  round();
+};
+
+/* ---------- التمثيل بالأعمدة ---------- */
+ENGINES.bars = function(host, g){
+  const data=g.data; let vals=data.map(()=>0);
+  host.innerHTML='';
+  headerQ(host,g.q||'مثّل البيانات بالأعمدة','اقرأ علامات العدّ في الجدول، ثم ارفع كل عمود للارتفاع الصحيح.');
+  const t=el('table','tally');
+  function tally(n){
+    const groups=[]; let left=n;
+    while(left>0){ groups.push(Math.min(5,left)); left-=5; }
+    let w=0; groups.forEach(gq=>{ w+= gq===5?34:gq*7+6; });
+    let x=4, svg='<svg viewBox="0 0 '+Math.max(w,20)+' 30" height="30" width="'+Math.max(w,20)+'">';
+    groups.forEach(gq=>{
+      for(let i=0;i<Math.min(gq,4);i++){ svg+='<line x1="'+(x+i*7)+'" y1="4" x2="'+(x+i*7)+'" y2="26" stroke="#11407F" stroke-width="3"/>'; }
+      if(gq===5) svg+='<line x1="'+(x-3)+'" y1="25" x2="'+(x+25)+'" y2="5" stroke="#E8762F" stroke-width="3"/>';
+      x += gq===5?34:gq*7+6;
+    });
+    return svg+'</svg>';
+  }
+  t.innerHTML='<tr><th>الصنف</th>'+data.map(d=>'<th>'+d.em+' '+d.t+'</th>').join('')+'</tr>'+
+    '<tr><td>علامات العدّ</td>'+data.map(d=>'<td>'+tally(d.v)+'</td>').join('')+'</tr>';
+  host.appendChild(el('div','center')).appendChild(t);
+  const max=Math.max(...data.map(d=>d.v))+2;
+  const chart=el('div','panel'); chart.style.marginTop='12px';
+  chart.innerHTML='<div id="ch" style="display:flex;gap:10px;align-items:flex-end;justify-content:center;height:210px;border-bottom:4px solid #11407F;border-inline-start:4px solid #11407F;padding:0 8px 0 4px"></div>';
+  host.appendChild(chart);
+  const ch=chart.querySelector('#ch');
+  data.forEach((d,k)=>{
+    const col=el('div'); col.style.cssText='display:flex;flex-direction:column;align-items:center;gap:4px;width:64px';
+    col.innerHTML='<div class="bv" style="font-weight:700;color:var(--blue-d)">٠</div>'+
+      '<div class="bar" style="width:46px;height:0;background:linear-gradient(#4FB3FF,#1F6FEB);border:2px solid #11407F;border-radius:6px 6px 0 0;transition:.2s"></div>'+
+      '<div style="font-size:13px;font-weight:700">'+d.em+'<br>'+d.t+'</div>';
+    ch.appendChild(col);
+  });
+  const row=el('div','row'); row.style.marginTop='10px';
+  data.forEach((d,k)=>{
+    const grp=el('div'); grp.style.cssText='display:flex;flex-direction:column;align-items:center';
+    const up=el('button','btn b2','▲ '+d.t); up.style.fontSize='14px'; up.style.padding='4px 10px';
+    const dn=el('button','btn','▼'); dn.style.cssText='font-size:14px;padding:4px 14px;margin-top:4px;background:var(--salmon);box-shadow:0 4px 0 #D1543C';
+    up.onclick=()=>{ if(vals[k]<max){ vals[k]++; draw(); } };
+    dn.onclick=()=>{ if(vals[k]>0){ vals[k]--; draw(); } };
+    grp.append(up,dn); row.appendChild(grp);
+  });
+  host.appendChild(row);
+  const chk=el('div','row'); chk.style.marginTop='12px';
+  const b=el('button','btn','✅ تحقّق');
+  b.onclick=()=>{
+    if(vals.every((v,k)=>v===data[k].v)) winScreen(host,'تمثيل بياني صحيح!',g,()=>ENGINES.bars(host,g));
+    else { bad(); toast('راجع الأعمدة: ما زال بعضها غير مطابق للجدول',false); }
+  };
+  chk.appendChild(b); host.appendChild(chk);
+  function draw(){ [...ch.children].forEach((c,k)=>{ c.querySelector('.bar').style.height=(vals[k]*20)+'px'; c.querySelector('.bv').textContent=AR(vals[k]); }); }
+  draw();
+};
+
+/* ---------- مقياس الحرارة: ينصهر أم لا ---------- */
+ENGINES.thermo = function(host, g){
+  let r=0, score=0;
+  function round(){
+    host.innerHTML='';
+    if(r>=g.items.length) return winScreen(host,'نتيجتك '+AR(score)+' من '+AR(g.items.length),g,()=>{r=0;score=0;round();});
+    const it=g.items[r], willMelt = it.temp >= it.mp;
+    dots(host,g.items.length,r);
+    headerQ(host,it.em+' '+it.t+' — درجة انصهاره '+AR(it.mp)+'°م. سخّنّاه إلى '+AR(it.temp)+'°م.',
+      'إذا بلغت الحرارة درجة الانصهار أو تجاوزتها، تحوّلت المادة إلى سائل.');
+    const H=200, lvl=Math.max(6,Math.min(H-10,(it.temp+30)/150*H));
+    host.appendChild(el('div','center',
+      '<svg viewBox="0 0 120 240" width="130"><rect x="46" y="12" width="26" height="'+H+'" rx="13" fill="#fff" stroke="#11407F" stroke-width="4"/>'+
+      '<rect x="52" y="'+(12+H-lvl)+'" width="14" height="'+lvl+'" rx="7" fill="#FF8A73"/>'+
+      '<circle cx="59" cy="216" r="20" fill="#FF8A73" stroke="#11407F" stroke-width="4"/>'+
+      '<text x="95" y="30" font-size="15" font-weight="700" fill="#11407F">'+AR(it.temp)+'°م</text>'+
+      '<text x="95" y="'+(12+H-((it.mp+30)/150*H))+'" font-size="13" font-weight="700" fill="#1A7A4C">انصهار '+AR(it.mp)+'°</text>'+
+      '<line x1="40" y1="'+(12+H-((it.mp+30)/150*H))+'" x2="78" y2="'+(12+H-((it.mp+30)/150*H))+'" stroke="#28A86B" stroke-width="3" stroke-dasharray="5 4"/></svg>'));
+    const ob=el('div','opts'); ob.style.maxWidth='420px';
+    [['نعم، سينصهر 💧',true],['لا، يبقى صلباً 🧊',false]].forEach(([txt,val])=>{
+      const b=el('button','opt',txt);
+      b.onclick=()=>{ [...ob.children].forEach(c=>c.disabled=true);
+        if(val===willMelt){ b.classList.add('ok'); good(); score++; } else { b.classList.add('no'); bad();
+          [...ob.children].forEach(c=>{ if((c.textContent.includes('نعم'))===willMelt) c.classList.add('ok'); }); }
+        setTimeout(()=>{ r++; round(); },1200); };
+      ob.appendChild(b); });
+    host.appendChild(ob);
+  }
+  round();
+};
+/* ============================================================
+   قائمة الألعاب — مستخرجة من الدروس والعروض التفاعلية
+   ============================================================ */
+const GAMES = [
+
+/* ===================== الرياضيات ===================== */
+{ id:'pairs10', name:'بالونات المهرّج', icon:'🎈', subj:'math', grade:'الصف الثالث', engine:'pop',
+  desc:'بالونات ملوّنة يحمل كل واحد منها عملية جمع. يفرقع الطالب البالونات التي ناتجها ١٠ فقط، ويترك البالونات الأخرى دون أن يلمسها.',
+  topic:'أزواج العدد ١٠ (المكمّلات للعشرة) والجمع الذهني السريع.',
+  src:'درس: جمع عدة أعداد صغيرة — الرياضيات، الصف الثالث',
+  win:'أتقنتِ أزواج العدد ١٠، وهي مفتاح الجمع السريع!',
+  hint:'كل بالون ناتجه ١٠ يُفرقع، وما عداه يبقى.',
+  rounds:[
+    { q:'فرقع كل بالون ناتج جمعه يساوي ١٠', good:['٤+٦','٧+٣','٥+٥'], bad:['٨+١','٢+٧','٩+٢'] },
+    { q:'مرة أخرى: فرقع البالونات التي ناتجها ١٠', good:['٢+٨','٩+١','٦+٤'], bad:['٣+٥','٧+٢','٤+٤'] },
+    { q:'تحدٍّ أخير: ابحث عن أزواج العشرة', good:['١+٩','٣+٧','٨+٢'], bad:['٥+٦','٢+٤','٦+٣'] }
+  ]},
+
+{ id:'forest', name:'لغز الغابة', icon:'🌳', subj:'math', grade:'الصف الثالث', engine:'quiz',
+  desc:'ألغاز قصيرة من الغابة يختار فيها الطالب العددين اللذين يُجمعان أولاً لتسهيل العملية، ثم يجد الناتج النهائي.',
+  topic:'جمع عدة أعداد صغيرة باستراتيجية إعادة الترتيب والبحث عن أزواج العشرة.',
+  src:'درس: جمع عدة أعداد صغيرة — الرياضيات، الصف الثالث',
+  win:'صرتِ تجمعين بذكاء لا بالعدّ!',
+  items:[
+    { q:'٧ + ٥ + ٣ — أي عددين نجمعهما أولاً لنُسهّل العملية؟', opts:['٧ و ٣','٧ و ٥','٥ و ٣'], a:0, hint:'ابحث عن زوج مجموعه ١٠.', why:'٧ + ٣ = ١٠، ثم ١٠ + ٥ = ١٥.' },
+    { q:'ما ناتج: ٦ + ٤ + ٨ ؟', opts:['١٨','١٦','٢٠'], a:0, why:'٦ + ٤ = ١٠، و ١٠ + ٨ = ١٨.' },
+    { q:'٩ + ٢ + ١ = ؟', opts:['١٢','١١','١٣'], a:0, why:'٩ + ١ = ١٠، و ١٠ + ٢ = ١٢.' },
+    { q:'أرنب جمع ٥ جزرات، ثم ٥ جزرات، ثم ٧. كم جزرة عنده؟', opts:['١٧','١٥','١٢'], a:0, why:'٥ + ٥ = ١٠، و ١٠ + ٧ = ١٧.' },
+    { q:'٨ + ٣ + ٢ + ٧ = ؟', opts:['٢٠','١٨','٢٢'], a:0, hint:'كوّن زوجين مجموع كل منهما ١٠.', why:'(٨+٢) + (٣+٧) = ١٠ + ١٠ = ٢٠.' }
+  ]},
+
+{ id:'place', name:'لوحة المنازل', icon:'🔢', subj:'math', grade:'الصف الثالث', engine:'place',
+  desc:'لوحة منازل حيّة: يضيف الطالب لوحات المئات وأعمدة العشرات ومكعبات الآحاد حتى يكوّن العدد المطلوب بالضبط، ويرى العدد يتكوّن أمامه.',
+  topic:'القيمة المكانية: المئات والعشرات والآحاد، وتكوين الأعداد حتى ٩٩٩.',
+  src:'درس: القيمة المكانية — المئات والعشرات والآحاد، الصف الثالث',
+  win:'أصبحتِ تقرئين قيمة كل رقم في منزلته!',
+  numbers:[247, 365, 408, 530, 692]},
+
+{ id:'rounding', name:'صيّاد التقريب', icon:'🎯', subj:'math', grade:'الصف الرابع', engine:'numline',
+  desc:'يظهر العدد فوق خط الأعداد، وعلى الطالب أن ينقر العلامة التي يُقرَّب إليها العدد — لأقرب عشرة أو أقرب مئة.',
+  topic:'الترتيب والتقريب لأقرب ١٠ و ١٠٠ باستخدام خط الأعداد.',
+  src:'درس: رحلة التقريب / عرض الترتيب والتقريب — الصف الرابع',
+  win:'صرتِ تُقرّبين الأعداد بثقة!',
+  items:[
+    { q:'قرّب العدد ٦٧ لأقرب عشرة', ticks:[60,65,70], mark:67, a:70, hint:'إذا كان رقم الآحاد ٥ فأكثر نُقرّب للعشرة الأكبر.' },
+    { q:'قرّب العدد ٤٢ لأقرب عشرة', ticks:[40,45,50], mark:42, a:40 },
+    { q:'قرّب العدد ٣٥ لأقرب عشرة', ticks:[30,35,40], mark:35, a:40, hint:'العدد ٥ في الآحاد يُقرَّب لأعلى.' },
+    { q:'قرّب العدد ٢٣٠ لأقرب مئة', ticks:[200,250,300], mark:230, a:200 },
+    { q:'قرّب العدد ٤٧٠ لأقرب مئة', ticks:[400,450,500], mark:470, a:500 },
+    { q:'قرّب العدد ٨٥٠ لأقرب مئة', ticks:[800,850,900], mark:850, a:900 }
+  ]},
+
+{ id:'multmem', name:'ذاكرة الضرب', icon:'🃏', subj:'math', grade:'الصف الرابع', engine:'pair',
+  desc:'بطاقات مقلوبة: يقلب الطالب بطاقتين، فإن كانت إحداهما عملية ضرب والأخرى ناتجها الصحيح بقيتا مكشوفتين، وإلا عادتا مقلوبتين.',
+  topic:'حفظ حقائق الضرب واسترجاعها السريع (جداول ٢–٩).',
+  src:'درس: حقائق الضرب — مغامرة القرصان الصغير / عرض رجل الثلج',
+  win:'حقائق الضرب صارت في ذاكرتك!',
+  q:'اقلب بطاقتين: عملية الضرب وناتجها',
+  pairs:[['٦ × ٤','٢٤'],['٧ × ٣','٢١'],['٨ × ٥','٤٠'],['٩ × ٢','١٨'],['٧ × ٦','٤٢'],['٨ × ٨','٦٤']]},
+
+{ id:'multiples', name:'كنز قلعة الجلالي', icon:'🏰', subj:'math', grade:'الصف الرابع', engine:'pop',
+  desc:'بالونات تحمل أعداداً فوق القلعة، ويفرقع الطالب مضاعفات العدد المطلوب فقط ليفتح باب الكنز.',
+  topic:'استخدام المضاعفات والتعرّف على مضاعفات ٥ و ٣ و ٤.',
+  src:'درس: كنز قلعة الجلالي / عرض استخدام المضاعفات — الصف الرابع',
+  win:'فتحتِ باب الكنز بمعرفة المضاعفات!',
+  hint:'المضاعف هو ناتج ضرب العدد في ١، ٢، ٣…',
+  rounds:[
+    { q:'فرقع مضاعفات العدد ٥ فقط', good:['١٥','٢٥','٤٠'], bad:['١٢','٢٧','٣٣'] },
+    { q:'فرقع مضاعفات العدد ٣ فقط', good:['٩','١٨','٢٤'], bad:['١٠','٢٢','٢٦'] },
+    { q:'فرقع مضاعفات العدد ٤ فقط', good:['١٦','٢٨','٣٦'], bad:['١٤','٢٢','٣٠'] }
+  ]},
+
+{ id:'evenodd', name:'درج سالم: زوجي أم فردي؟', icon:'🪜', subj:'math', grade:'الصف الرابع', engine:'sort',
+  desc:'بطاقات أعداد يسحبها الطالب إلى سلّتين: الأعداد الزوجية والأعداد الفردية، ومع كل إجابة صحيحة يصعد سالم درجة.',
+  topic:'تمييز الأعداد الزوجية والفردية من رقم الآحاد.',
+  src:'درس: مغامرة أحمد ومها / لعبة درج سالم — الصف الرابع',
+  win:'وصل سالم إلى أعلى الدرج بفضلك!',
+  q:'صنّف الأعداد: زوجي أم فردي؟',
+  bins:[{name:'أعداد زوجية',emoji:'🟢'},{name:'أعداد فردية',emoji:'🟠'}],
+  items:[{t:'١٢',em:'🔵',bin:0},{t:'٧',em:'🔴',bin:1},{t:'٢٤',em:'🔵',bin:0},{t:'٣٥',em:'🔴',bin:1},
+         {t:'٤٠',em:'🔵',bin:0},{t:'٥١',em:'🔴',bin:1},{t:'٦٦',em:'🔵',bin:0},{t:'٨٩',em:'🔴',bin:1}]},
+
+{ id:'mass', name:'ميزان أحمد وفاطمة', icon:'⚖️', subj:'math', grade:'الصف الرابع', engine:'balance',
+  desc:'ميزان ذو كفّتين: في كفّة شيء معلوم الكتلة، وعلى الطالب أن يضيف الصنجات في الكفّة الأخرى حتى تتساوى الكفّتان تماماً.',
+  topic:'قياس الكتلة بالجرام والكيلوجرام، والتحويل بينهما (١ كجم = ١٠٠٠ جم).',
+  src:'درس: قياس الكتلة / عرض رحلة مع أحمد وفاطمة — الصف الرابع',
+  win:'أتقنتِ الموازنة بالجرام والكيلوجرام!',
+  objects:[ {t:'كيس تمر',em:'🫘',gm:500,show:'٥٠٠ جم'},
+            {t:'حبة بطيخ',em:'🍉',gm:2000,show:'٢ كجم'},
+            {t:'علبة عسل',em:'🍯',gm:700,show:'٧٠٠ جم'},
+            {t:'كيس أرز',em:'🍚',gm:1500,show:'١ كجم و ٥٠٠ جم'} ]},
+
+{ id:'clock', name:'ساعة عُمان', icon:'🕰️', subj:'math', grade:'الصف الرابع', engine:'clock',
+  desc:'ساعة بعقارب تظهر وقتاً عشوائياً، ويختار الطالب قراءتها الرقمية الصحيحة. تبدأ بأوقات سهلة ثم تتدرّج إلى الدقائق.',
+  topic:'قراءة الوقت على الساعة التناظرية وربطها بالساعة الرقمية.',
+  src:'عرض: قراءة الوقت / الوقت — الساعات الرقمية، الصفان الثالث والرابع',
+  win:'صرتِ تقرئين الساعة بسرعة ودقة!'},
+
+{ id:'coins', name:'سوق مطرح', icon:'🪙', subj:'math', grade:'الصف الرابع', engine:'coins',
+  desc:'يُعرض مبلغ بالريال العُماني، وينقر الطالب العملات والأوراق النقدية حتى يكوّن المبلغ بالضبط — وإن تجاوزه بدأ من جديد.',
+  topic:'الأعداد العشرية والمنازل العشرية من خلال الريال والبيسة.',
+  src:'درس: مغامرة فاصلة بالعملات العُمانية / عرض سوق مطرح — الصف الرابع',
+  win:'أتقنتِ العدّ بالريال والبيسة!',
+  amounts:[1500, 750, 2250, 1100]},
+
+{ id:'perimarea', name:'المهندس العُماني الصغير', icon:'📐', subj:'math', grade:'الصف الرابع', engine:'grid',
+  desc:'أشكال مرسومة على شبكة مربعات: مرة يُسأل الطالب عن المساحة (عدد المربعات) ومرة عن المحيط (طول الحدود).',
+  topic:'المحيط والمساحة للأشكال المستطيلة على شبكة.',
+  src:'عرضا: رحلة المهندس العُماني الصغير (المحيط) و(المساحة) — الصف الرابع',
+  win:'صرتِ مهندسة تعرف الفرق بين المحيط والمساحة!',
+  shapes:[{w:5,h:3,ask:'area'},{w:4,h:4,ask:'per'},{w:6,h:2,ask:'area'},{w:5,h:4,ask:'per'},{w:7,h:3,ask:'area'}]},
+
+{ id:'bars', name:'أعمدة المستكشف', icon:'📊', subj:'math', grade:'الصف الرابع', engine:'bars',
+  desc:'جدول بعلامات العدّ، وعلى الطالب أن يرفع كل عمود في التمثيل البياني إلى الارتفاع المطابق للجدول ثم يتحقّق.',
+  topic:'التمثيل بعلامات العدّ والتمثيل بالأعمدة وقراءة البيانات.',
+  src:'درس/عرض: التمثيل بعلامات العدّ والأعمدة — مفكّرة المستكشف العُماني',
+  win:'تمثيلك البياني مطابق للبيانات تماماً!',
+  q:'مثّل بيانات الجدول بالأعمدة',
+  data:[{t:'جِمال',em:'🐪',v:7},{t:'نخيل',em:'🌴',v:4},{t:'طيور',em:'🦅',v:9},{t:'سفن',em:'⛵',v:5}]},
+
+{ id:'times10', name:'رحلة سلحوفة ×١٠ و ÷١٠', icon:'🐢', subj:'math', grade:'الصف الرابع', engine:'quiz',
+  desc:'أسئلة سريعة تتنقّل فيها السلحوفة بين المنازل: ماذا يحدث للعدد عند ضربه أو قسمته على ١٠ و ١٠٠؟',
+  topic:'الضرب والقسمة على ١٠ و ١٠٠ وأثرهما في منازل العدد.',
+  src:'درس: الضرب والقسمة على ١٠ و ١٠٠ — رحلة سلحوفة، الصف الرابع',
+  win:'فهمتِ سرّ الأصفار في الضرب والقسمة!',
+  items:[
+    { q:'٤٧ × ١٠ = ؟', opts:['٤٧٠','٤٧','٤٧٠٠'], a:0, why:'عند الضرب في ١٠ تنتقل الأرقام منزلة واحدة لليسار ونضع صفراً في الآحاد.' },
+    { q:'٦ × ١٠٠ = ؟', opts:['٦٠٠','٦٠','٦٠٠٠'], a:0 },
+    { q:'٣٥٠ ÷ ١٠ = ؟', opts:['٣٥','٣٥٠','٣٫٥'], a:0, why:'عند القسمة على ١٠ تنتقل الأرقام منزلة واحدة لليمين.' },
+    { q:'٨٠٠ ÷ ١٠٠ = ؟', opts:['٨','٨٠','٨٠٠'], a:0 },
+    { q:'أي عملية تعطي ٢٥٠٠؟', opts:['٢٥ × ١٠٠','٢٥ × ١٠','٢٥٠ × ١٠٠'], a:0 }
+  ]},
+
+{ id:'negative', name:'مقياس الحرارة: موجب وسالب', icon:'🌡️', subj:'math', grade:'الصف الرابع', engine:'numline',
+  desc:'خط أعداد يمتد من السالب إلى الموجب، وينقر الطالب العدد المطلوب — أبرد، أدفأ، أو ترتيب الأعداد حول الصفر.',
+  topic:'الأعداد الموجبة والسالبة وترتيبها على خط الأعداد.',
+  src:'درس: الأعداد الموجبة والسالبة — الصف الرابع',
+  win:'صرتِ تميّزين الموجب من السالب بثقة!',
+  items:[
+    { q:'انقر العدد الأصغر على خط الأعداد', ticks:[-5,-3,-1,0,2,4], a:-5, hint:'كلما اتجهنا يساراً صار العدد أصغر.' },
+    { q:'انقر العدد الذي يسبق الصفر مباشرة', ticks:[-3,-2,-1,0,1,2], a:-1 },
+    { q:'درجة الحرارة ٣ تحت الصفر: أي عدد يمثّلها؟', ticks:[-4,-3,-2,0,3], a:-3 },
+    { q:'انقر العدد الأكبر', ticks:[-6,-4,-2,0,2,5], a:5 }
+  ]},
+
+{ id:'partition', name:'شاحنة التجزئة', icon:'🚚', subj:'math', grade:'الصف الرابع', engine:'quiz',
+  desc:'تحمل الشاحنة عدداً كبيراً، ويختار الطالب الطريقة الصحيحة لتجزئته إلى مئات وعشرات وآحاد قبل الجمع أو الطرح.',
+  topic:'التجزئة بهدف الجمع والطرح (استراتيجية التفكيك).',
+  src:'درس: التجزئة بهدف الجمع والطرح — القرد / عرض الشاحنة، الصف الرابع',
+  win:'صرتِ تجزّئين الأعداد لتحسب بسهولة!',
+  items:[
+    { q:'أي تجزئة صحيحة للعدد ٣٤٦؟', opts:['٣٠٠ + ٤٠ + ٦','٣٤ + ٦','٣٠ + ٤٦'], a:0 },
+    { q:'٢٥ + ٤٣ — باستخدام التجزئة: ٢٠+٤٠ ثم ٥+٣. كم الناتج؟', opts:['٦٨','٦٠','٧٨'], a:0, why:'٢٠+٤٠ = ٦٠، و ٥+٣ = ٨، والمجموع ٦٨.' },
+    { q:'٥٧ − ٢٣ باستخدام التجزئة = ؟', opts:['٣٤','٣٠','٤٤'], a:0, why:'٥٠−٢٠ = ٣٠، و ٧−٣ = ٤، فالناتج ٣٤.' },
+    { q:'العدد ٧٠٥ يتجزّأ إلى:', opts:['٧٠٠ + ٥','٧٠ + ٥','٧٠٠ + ٥٠'], a:0, hint:'انتبه لمنزلة العشرات.' }
+  ]},
+
+{ id:'division', name:'قسمة بالتوزيع', icon:'➗', subj:'math', grade:'الصف الرابع', engine:'quiz',
+  desc:'مسائل قصيرة يوزّع فيها الطالب الأشياء بالتساوي على مجموعات، ويختار ناتج القسمة وباقيها إن وُجد.',
+  topic:'قسمة عدد من رقمين على عدد من رقم واحد.',
+  src:'درس: قسمة عدد من رقمين على عدد من رقم واحد — الصف الرابع',
+  win:'أتقنتِ القسمة والتوزيع بالتساوي!',
+  items:[
+    { q:'٤٨ ÷ ٤ = ؟', opts:['١٢','١٤','٨'], a:0, why:'٤ × ١٢ = ٤٨.' },
+    { q:'٦٣ ÷ ٧ = ؟', opts:['٩','٨','٧'], a:0 },
+    { q:'وُزّعت ٣٥ تمرة على ٥ أطفال بالتساوي، كم نصيب كل طفل؟', opts:['٧','٦','٥'], a:0 },
+    { q:'٥٠ ÷ ٦ = ؟', opts:['٨ والباقي ٢','٩ والباقي ١','٧ والباقي ٤'], a:0, why:'٦ × ٨ = ٤٨، والباقي ٢.' }
+  ]},
+
+{ id:'carroll', name:'مخطط كارول', icon:'🧩', subj:'math', grade:'الصف الرابع', engine:'sort',
+  desc:'مخطط من أربع خانات، يسحب الطالب كل عدد إلى الخانة التي تنطبق عليها صفتان معاً: زوجي/فردي، وأقل من ٢٠ / ٢٠ فأكثر.',
+  topic:'التصنيف بصفتين معاً في مخطط كارول ومخطط فِن.',
+  src:'درس: مخطط كارول التفاعلي / عرض مغامرة التصنيف السحرية — الصف الرابع',
+  win:'أتقنتِ التصنيف بصفتين في وقت واحد!',
+  q:'ضع كل عدد في خانته الصحيحة',
+  bins:[{name:'زوجي وأقل من ٢٠',emoji:'🟢'},{name:'زوجي و٢٠ فأكثر',emoji:'🔵'},
+        {name:'فردي وأقل من ٢٠',emoji:'🟠'},{name:'فردي و٢٠ فأكثر',emoji:'🔴'}],
+  items:[{t:'٨',em:'🔢',bin:0},{t:'١٤',em:'🔢',bin:0},{t:'٢٦',em:'🔢',bin:1},{t:'٤٢',em:'🔢',bin:1},
+         {t:'٧',em:'🔢',bin:2},{t:'١٥',em:'🔢',bin:2},{t:'٢٣',em:'🔢',bin:3},{t:'٣٩',em:'🔢',bin:3}]},
+
+{ id:'racemath', name:'سباق الفريقين — رياضيات', icon:'🏁', subj:'math', grade:'الحلقة الأولى', engine:'race',
+  desc:'لعبة صفّية لفريقين يتناوبان الإجابة، ويُسجَّل لكل فريق نقطة عن كل إجابة صحيحة حتى تظهر نتيجة السباق.',
+  topic:'مراجعة شاملة: الجمع والطرح والضرب والقسمة والقيمة المكانية والوقت.',
+  src:'مستخرجة من ألعاب «سباق الفريقين» المتكرّرة في دروس الرياضيات التفاعلية',
+  win:'سباق ممتع ومراجعة شاملة!',
+  teams:['الفريق الأخضر 🟢','الفريق الأزرق 🔵'],
+  items:[
+    { q:'٧ × ٨ = ؟', opts:['٥٦','٤٨','٦٤'], a:0 },
+    { q:'٩٠ − ٣٥ = ؟', opts:['٥٥','٦٥','٤٥'], a:0 },
+    { q:'ما قيمة الرقم ٤ في العدد ٤٧٢؟', opts:['٤٠٠','٤٠','٤'], a:0 },
+    { q:'٦ × ١٠٠ = ؟', opts:['٦٠٠','٦٠','٦٠٠٠'], a:0 },
+    { q:'نصف الساعة كم دقيقة؟', opts:['٣٠ دقيقة','١٥ دقيقة','٤٥ دقيقة'], a:0 },
+    { q:'٧٢ ÷ ٨ = ؟', opts:['٩','٨','٧'], a:0 },
+    { q:'قرّب ٦٨ لأقرب عشرة', opts:['٧٠','٦٠','٨٠'], a:0 },
+    { q:'٢ كجم كم جراماً؟', opts:['٢٠٠٠ جم','٢٠٠ جم','٢٠ جم'], a:0 }
+  ]},
+
+/* ===================== العلوم ===================== */
+{ id:'matter', name:'مختبر حالات المادة', icon:'🧪', subj:'sci', grade:'الصف الرابع', engine:'sort',
+  desc:'بطاقات مواد من بيئتنا، يسحبها الطالب إلى ثلاثة صناديق: صلب، سائل، غاز، مع تعزيز فوري لكل تصنيف صحيح.',
+  topic:'حالات المادة الثلاث وخصائص كل حالة.',
+  src:'درس: عالم المادة / درس المادة — الصف الرابع',
+  win:'أتقنتِ تمييز حالات المادة الثلاث!',
+  q:'صنّف كل مادة حسب حالتها',
+  bins:[{name:'صلب',emoji:'🧊'},{name:'سائل',emoji:'💧'},{name:'غاز',emoji:'💨'}],
+  items:[{t:'حجر',em:'🪨',bin:0},{t:'خشب',em:'🪵',bin:0},{t:'مفتاح حديد',em:'🔑',bin:0},
+         {t:'ماء',em:'🚰',bin:1},{t:'حليب',em:'🥛',bin:1},{t:'عسل',em:'🍯',bin:1},
+         {t:'هواء البالون',em:'🎈',bin:2},{t:'بخار الماء',em:'♨️',bin:2},{t:'الأكسجين',em:'🫧',bin:2}]},
+
+{ id:'melting', name:'سباق الانصهار', icon:'🌡️', subj:'sci', grade:'الصف الرابع', engine:'thermo',
+  desc:'مقياس حرارة يرتفع إلى درجة معيّنة، ويقرّر الطالب: هل تنصهر هذه المادة عند هذه الدرجة أم تبقى صلبة؟',
+  topic:'درجات الانصهار والغليان واختلافها بين المواد.',
+  src:'درس: درجات الانصهار ودرجات الغليان — الصف الرابع',
+  win:'فهمتِ أن لكل مادة درجة انصهار خاصة بها!',
+  items:[
+    { t:'الشمع', em:'🕯️', mp:60, temp:80 },
+    { t:'الشوكولاتة', em:'🍫', mp:35, temp:20 },
+    { t:'الثلج', em:'🧊', mp:0, temp:10 },
+    { t:'الزبدة', em:'🧈', mp:32, temp:45 },
+    { t:'الحديد', em:'⚙️', mp:120, temp:70 },
+    { t:'البلاستيك', em:'🧴', mp:100, temp:110 }
+  ]},
+
+{ id:'recycle', name:'صناديق التدوير', icon:'♻️', subj:'sci', grade:'الصف الرابع', engine:'sort',
+  desc:'نفايات متنوّعة يوزّعها الطالب على صناديق الفرز حسب نوع المادة، فيتعلّم كيف يبدأ التدوير من البيت والمدرسة.',
+  topic:'إعادة التدوير وفرز النفايات وحماية البيئة.',
+  src:'درس: إعادة التدوير تحمي الأرض — الصف الرابع',
+  win:'فرزتِ النفايات كما يفعل أبطال البيئة!',
+  q:'ضع كل نفاية في صندوقها الصحيح',
+  bins:[{name:'ورق',emoji:'📄'},{name:'بلاستيك',emoji:'🧴'},{name:'زجاج',emoji:'🫙'},{name:'معدن',emoji:'🥫'}],
+  items:[{t:'صحيفة',em:'📰',bin:0},{t:'كرتون',em:'📦',bin:0},{t:'قارورة ماء',em:'🍶',bin:1},{t:'كيس بلاستيك',em:'🛍️',bin:1},
+         {t:'مرطبان',em:'🫙',bin:2},{t:'كأس زجاج',em:'🥛',bin:2},{t:'علبة معدنية',em:'🥫',bin:3},{t:'ملعقة ألمنيوم',em:'🥄',bin:3}]},
+
+{ id:'keys', name:'المحققون الصغار — المفاتيح التعريفية', icon:'🔍', subj:'sci', grade:'الصف الرابع', engine:'quiz',
+  desc:'يتحوّل الطالب إلى محقّق: يتتبّع أسئلة المفتاح التعريفي (نعم/لا) خطوة بخطوة حتى يتعرّف على الكائن الحي.',
+  topic:'استخدام المفاتيح التعريفية لتصنيف الكائنات الحية.',
+  src:'درس: المفاتيح التعريفية | المحققون الصغار — الصف الرابع',
+  win:'صرتِ محققة ماهرة في تصنيف الكائنات!',
+  items:[
+    { q:'كائن له ٦ أرجل وجناحان — إلى أي مجموعة ينتمي؟', opts:['الحشرات','العناكب','الزواحف'], a:0, why:'الحشرات لها ٦ أرجل وغالباً أجنحة.' },
+    { q:'كائن له ٨ أرجل وبلا أجنحة:', opts:['عنكبوت','نملة','فراشة'], a:0 },
+    { q:'ما السؤال المناسب في أول خطوة من المفتاح التعريفي؟', opts:['هل للكائن عمود فقري؟','ما لونه المفضّل؟','هل هو جميل؟'], a:0, hint:'السؤال يجب أن تكون إجابته نعم أو لا وواضحة للجميع.' },
+    { q:'كائن جسمه مغطّى بالريش وله منقار:', opts:['طائر','ثديي','سمكة'], a:0 },
+    { q:'كائن يعيش في الماء ويتنفّس بالخياشيم ومغطّى بالحراشف:', opts:['سمكة','برمائي','زاحف'], a:0 }
+  ]},
+
+{ id:'invert', name:'فقاري أم لافقاري؟', icon:'🐌', subj:'sci', grade:'الصف الرابع', engine:'sort',
+  desc:'بطاقات حيوانات يصنّفها الطالب إلى فقاريات (لها عمود فقري) ولافقاريات (بلا عمود فقري).',
+  topic:'تمييز الحيوانات اللافقارية عن الفقارية.',
+  src:'درس/عرض: تمييز الحيوانات اللافقارية — الصف الرابع',
+  win:'أتقنتِ التمييز بين الفقاريات واللافقاريات!',
+  q:'صنّف الحيوانات حسب وجود العمود الفقري',
+  bins:[{name:'فقاريات',emoji:'🦴'},{name:'لافقاريات',emoji:'🐛'}],
+  items:[{t:'سمكة',em:'🐟',bin:0},{t:'طائر',em:'🦅',bin:0},{t:'ضفدع',em:'🐸',bin:0},{t:'جمل',em:'🐪',bin:0},
+         {t:'حلزون',em:'🐌',bin:1},{t:'فراشة',em:'🦋',bin:1},{t:'عنكبوت',em:'🕷️',bin:1},{t:'دودة',em:'🪱',bin:1}]},
+
+{ id:'skeleton', name:'بطل العظام', icon:'🦴', subj:'sci', grade:'الصف الرابع', engine:'pair',
+  desc:'بطاقات مقلوبة يطابق فيها الطالب اسم العظم أو العضو بوظيفته في الجسم.',
+  topic:'الهيكل العظمي للإنسان ووظائف عظامه والحركة.',
+  src:'دروس: لماذا نحتاج إلى هيكل عظمي؟ / الهيكل العظمي والحركة — الصف الرابع',
+  win:'عرفتِ وظيفة كل عظم في جسمك!',
+  q:'طابق العظم بوظيفته',
+  pairs:[['الجمجمة','تحمي الدماغ'],['القفص الصدري','يحمي القلب والرئتين'],['العمود الفقري','يسند الجسم ويحمي النخاع'],
+         ['عظام الأطراف','تساعد على الحركة'],['المفصل','يصل بين عظمتين'],['العضلات','تشدّ العظام فتتحرّك']]},
+
+{ id:'medicine', name:'الدواء الآمن', icon:'💊', subj:'sci', grade:'الصف الرابع', engine:'sort',
+  desc:'مواقف يومية حول الدواء يصنّفها الطالب إلى سلوك آمن وسلوك خطر، فيتعلّم قواعد السلامة الدوائية.',
+  topic:'العقاقير كأدوية والاستخدام الآمن للدواء.',
+  src:'درس: العقاقير كأدوية / عرض كيف تعمل الأدوية؟ — الصف الرابع',
+  win:'صرتِ تعرفين قواعد السلامة الدوائية!',
+  q:'صنّف السلوك: آمن أم خطر؟',
+  bins:[{name:'سلوك آمن',emoji:'✅'},{name:'سلوك خطر',emoji:'⚠️'}],
+  items:[{t:'آخذ الدواء بإشراف والديّ',em:'👨‍👩‍👧',bin:0},{t:'أقرأ تاريخ انتهاء الدواء',em:'📅',bin:0},
+         {t:'ألتزم بالجرعة الموصوفة',em:'🥄',bin:0},{t:'أحفظ الدواء بعيداً عن الصغار',em:'🔒',bin:0},
+         {t:'آخذ دواء صديقي',em:'🙅',bin:1},{t:'أزيد الجرعة لأشفى بسرعة',em:'❌',bin:1},
+         {t:'أتناول دواءً بلا ملصق',em:'🧴',bin:1},{t:'ألعب بعلبة الدواء',em:'🧸',bin:1}]},
+
+{ id:'birds', name:'منقار ومخلب', icon:'🦜', subj:'sci', grade:'الصف الرابع', engine:'pair',
+  desc:'بطاقات مقلوبة يربط فيها الطالب شكل المنقار أو القدم بالغذاء أو البيئة التي تكيّف معها الطائر.',
+  topic:'تكيّف الطيور مع مواطنها وغذائها.',
+  src:'درس: رحلة الطيور المدهشة / عرض الطيور المدهشة — الصف الرابع',
+  win:'فهمتِ كيف يتكيّف كل طائر مع بيئته!',
+  q:'طابق التكيّف بوظيفته',
+  pairs:[['منقار معقوف','تمزيق اللحم'],['منقار طويل رفيع','امتصاص الرحيق'],['منقار قوي قصير','كسر البذور'],
+         ['أقدام مكفّفة','السباحة في الماء'],['مخالب حادة','الإمساك بالفريسة'],['ريش كثيف','التدفئة في البرد']]},
+
+{ id:'habitat', name:'موطن الحلزون', icon:'🏞️', subj:'sci', grade:'الصف الرابع', engine:'pair',
+  desc:'بطاقات مقلوبة يطابق فيها الطالب كل كائن حيّ بموطنه الطبيعي الذي يوفّر له الغذاء والمأوى.',
+  topic:'الحيوانات في المواطن الطبيعية وحاجات الكائن الحي.',
+  src:'دروس: موطن الحلزون / الحيوانات في المواطن الطبيعية — الصف الرابع',
+  win:'عرفتِ أن لكل كائن موطناً يناسبه!',
+  q:'طابق الكائن بموطنه',
+  pairs:[['الحلزون','مكان رطب وظليل'],['السمكة','الماء'],['الجمل','الصحراء'],
+         ['العصفور','الشجرة'],['الضفدع','البركة'],['دودة الأرض','التربة']]},
+
+{ id:'seed', name:'إنبات البذرة', icon:'🌱', subj:'sci', grade:'الحلقة الأولى', engine:'order',
+  desc:'بطاقات مراحل إنبات بذرة الفاصولياء مبعثرة، ويرتّبها الطالب من البذرة حتى النبتة الكاملة ثم يتحقّق.',
+  topic:'مراحل إنبات البذرة وحاجات النبات للنمو.',
+  src:'درس: إنبات بذرة الفاصولياء — نموذج ثلاثي الأبعاد',
+  win:'رتّبتِ رحلة البذرة ترتيباً صحيحاً!',
+  q:'رتّب مراحل إنبات بذرة الفاصولياء',
+  steps:['🫘 البذرة في التربة','💧 تمتصّ البذرة الماء وتنتفخ','🌾 يظهر الجذير ويتجه لأسفل',
+         '🌱 تخرج الساق الصغيرة لأعلى','🍃 تتفتّح أول ورقتين','🌿 تصبح نبتة كاملة تصنع غذاءها']},
+
+{ id:'agri', name:'زحلول في يوم الزراعة', icon:'🌾', subj:'sci', grade:'الصف الرابع', engine:'order',
+  desc:'خطوات زراعة الشتلة في يوم الزراعة العُماني مبعثرة، ويعيد الطالب ترتيبها كما نفّذناها في المدرسة.',
+  topic:'يوم الزراعة العُماني والعناية بالنبات وحماية مواطن الكائنات.',
+  src:'درس: زحلول في يوم الزراعة — الصف الرابع',
+  win:'نزرع اليوم لنحمي مواطن الكائنات الحية 🌍',
+  q:'رتّب خطوات زراعة الشتلة',
+  steps:['🧤 نجهّز الأدوات ونلبس القفازات','🕳️ نحفر حفرة مناسبة في التربة','🌱 نضع الشتلة برفق في الحفرة',
+         '🪴 نهيل التراب حول الجذور','💧 نسقي الشتلة بالماء','🏷️ نكتب لافتة باسم النبتة ونعتني بها']},
+
+{ id:'wheelsci', name:'عجلة مراجعة العلوم', icon:'🎡', subj:'sci', grade:'الصف الرابع', engine:'wheel',
+  desc:'عجلة دوّارة تختار درساً من دروس الوحدة بشكل عشوائي، ثم يجيب الطالب عن سؤال ذلك الدرس — ممتازة للمراجعة الصفّية.',
+  topic:'مراجعة شاملة لدروس العلوم: المادة، التدوير، التصنيف، الهيكل العظمي، الأدوية، المواطن.',
+  src:'مستخرجة من «عجلة الأسئلة» في دروس العلوم التفاعلية ومراجعة الوحدة الثالثة',
+  win:'أجبتِ عن كل أسئلة العجلة — مراجعة ممتازة!',
+  items:[
+    { topic:'حالات المادة', q:'أي مما يأتي مادة غازية؟', opts:['بخار الماء','الحليب','الخشب'], a:0 },
+    { topic:'الانصهار', q:'ماذا يحدث للشمع عند تسخينه فوق درجة انصهاره؟', opts:['ينصهر ويصير سائلاً','يبقى صلباً','يتجمّد'], a:0 },
+    { topic:'إعادة التدوير', q:'أين نضع قارورة الماء البلاستيكية؟', opts:['صندوق البلاستيك','صندوق الورق','صندوق الزجاج'], a:0 },
+    { topic:'التصنيف', q:'الحلزون كائن:', opts:['لافقاري','فقاري','نبات'], a:0 },
+    { topic:'الهيكل العظمي', q:'ما الذي يحمي الدماغ؟', opts:['الجمجمة','القفص الصدري','عظام القدم'], a:0 },
+    { topic:'الأدوية', q:'متى نأخذ الدواء؟', opts:['بإشراف الكبار وبالجرعة الموصوفة','وقت ما نشاء','عند رؤية لونه جميلاً'], a:0 },
+    { topic:'المواطن الطبيعية', q:'أي موطن يناسب الحلزون؟', opts:['مكان رطب وظليل','الصحراء الحارة','قمة الجبل الجليدي'], a:0 },
+    { topic:'الطيور', q:'لماذا يملك النسر منقاراً معقوفاً؟', opts:['ليمزّق اللحم','ليمتصّ الرحيق','ليكسر البذور'], a:0 }
+  ]},
+
+{ id:'racesci', name:'سباق الفريقين — علوم', icon:'🔬', subj:'sci', grade:'الحلقة الأولى', engine:'race',
+  desc:'نسخة علوم من سباق الفريقين: سؤال لكل فريق بالتناوب، ونقطة لكل إجابة صحيحة، مع إعلان الفائز في النهاية.',
+  topic:'مراجعة علوم الوحدات: المادة، الكائنات الحية، البيئة، جسم الإنسان.',
+  src:'مستخرجة من ألعاب «سباق الفريقين» في دروس العلوم التفاعلية',
+  win:'سباق علمي رائع!',
+  teams:['فريق المستكشفين 🔭','فريق العلماء 🧫'],
+  items:[
+    { q:'الماء في الكأس حالته:', opts:['سائلة','صلبة','غازية'], a:0 },
+    { q:'ما حاجة النبات للنمو؟', opts:['ماء وضوء وهواء','ظلام فقط','ملح فقط'], a:0 },
+    { q:'العمود الفقري يوجد في:', opts:['الفقاريات','اللافقاريات','النباتات'], a:0 },
+    { q:'أي سلوك يحمي البيئة؟', opts:['فرز النفايات','رمي البلاستيك في البحر','قطع الأشجار'], a:0 },
+    { q:'ما الذي يحرّك العظام؟', opts:['العضلات','الجلد','الشعر'], a:0 },
+    { q:'الثلج عند تسخينه يتحوّل إلى:', opts:['ماء','بخار مباشرة','حجر'], a:0 }
+  ]}
+];
+
+/* ============================================================
+   عرض البطاقات والفلاتر
+   ============================================================ */
+const grid=document.getElementById('grid'), filters=document.getElementById('filters'), countEl=document.getElementById('count');
+let filter='all';
+const FILTERS=[{k:'all',t:'🎮 كل الألعاب'},{k:'math',t:'🔢 الرياضيات'},{k:'sci',t:'🔬 العلوم'}];
+FILTERS.forEach(f=>{
+  const b=el('button','fbtn'+(f.k==='sci'?' sci':'')+(f.k===filter?' on':''),f.t);
+  b.onclick=()=>{ filter=f.k; [...filters.children].forEach(c=>c.classList.remove('on')); b.classList.add('on'); draw(); };
+  filters.appendChild(b);
+});
+function draw(){
+  grid.innerHTML='';
+  const list=GAMES.filter(g=>filter==='all'||g.subj===filter);
+  countEl.textContent='عدد الألعاب المعروضة: '+AR(list.length)+' لعبة';
+  list.forEach(g=>{
+    const c=el('div','card'+(g.subj==='sci'?' sci':'')); c.dataset.card=g.id;
+    c.innerHTML=
+      '<div class="top"><div class="ico">'+g.icon+'</div><h3>'+g.name+'</h3>'+
+      '<div class="tags"><span class="tag '+(g.subj==='sci'?'g':'b')+'">'+(g.subj==='sci'?'علوم':'رياضيات')+'</span>'+
+      '<span class="tag">'+g.grade+'</span></div></div>'+
+      '<div class="body"><p class="desc">'+g.desc+'</p><div class="sep"></div>'+
+      '<div class="topic"><b>الموضوع:</b> '+g.topic+'</div>'+
+      '<div class="src">📘 '+g.src+'</div></div>';
+    const b=el('button','play','▶ العب');
+    b.onclick=()=>openGame(g.id);
+    c.querySelector('.body').appendChild(b);
+    if(doneGames[g.id]) c.appendChild(el('div','ribbon','✓ أنجزتها'));
+    grid.appendChild(c);
+  });
+}
+draw();
+</script>
+</body>
+</html>
