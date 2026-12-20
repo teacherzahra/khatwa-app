@@ -178,6 +178,21 @@ footer.sig .band{display:inline-block;background:linear-gradient(135deg,var(--bl
   border-radius:999px;padding:9px 22px;font-weight:700;font-size:14px;box-shadow:var(--sh)}
 footer.sig .sm{font-size:12px;color:#7a8794;margin-top:8px}
 .count{text-align:center;font-weight:700;color:var(--blue-d);margin:-6px 0 14px;font-size:14px}
+/* ====== الميزان الزنبركي ====== */
+.spr{display:flex;gap:18px;flex-wrap:wrap;justify-content:center;align-items:flex-start;margin-top:10px}
+.spr-scale{flex:0 0 230px;max-width:100%;text-align:center}
+.spr-read{display:inline-block;margin-top:4px;background:var(--green-l);color:var(--green-d);border:3px solid var(--green);
+  border-radius:999px;padding:6px 20px;font-family:var(--f-d);font-size:22px}
+.spr-side{flex:1 1 260px;max-width:430px}
+.spr-tray{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.spr-obj{position:relative;font-family:var(--f-b);font-weight:700;font-size:15px;cursor:pointer;display:flex;flex-direction:column;align-items:center;
+  gap:2px;padding:12px 6px;min-height:84px;background:#fff;color:var(--ink);border:3px solid var(--line);border-radius:18px;transition:.15s;box-shadow:0 4px 0 rgba(17,64,127,.1)}
+.spr-obj .em{font-size:34px;line-height:1.1}
+.spr-obj:hover{transform:translateY(-2px);border-color:var(--blue)}
+.spr-obj.need{border-style:dashed;border-color:var(--peach-d)}
+.spr-obj.on{background:var(--blue-l);border-color:var(--blue);border-style:solid}
+.spr-obj .ck{position:absolute;top:-8px;left:-8px;width:24px;height:24px;border-radius:50%;background:var(--green);color:#fff;font-style:normal;font-size:14px;line-height:24px;text-align:center}
+.spr-log{margin-top:12px;background:var(--cream2);border:2px dashed var(--peach);border-radius:16px;padding:10px 12px;font-size:14px;line-height:1.9}
 </style>
 </head>
 <body>
@@ -667,6 +682,95 @@ ENGINES.balance = function(host, g){
       else if(put>ob.gm+0.001){ bad(); }
     }
     upd();
+  }
+  round();
+};
+
+/* ---------- الميزان الزنبركي: علّق واقرأ ---------- */
+ENGINES.spring = function(host, g){
+  let r=0, raf=0;
+  const BASE=34, STEP=6, Y0=196;
+  function coil(L){
+    const n=9, x=100, w=14; let d='M'+x+','+Y0;
+    for(let i=0;i<n;i++){ d+=' L'+(x+(i%2?-w:w))+','+(Y0+L*(i+.5)/n).toFixed(1); }
+    return d+' L'+x+','+(Y0+L);
+  }
+  function round(){
+    cancelAnimationFrame(raf); host.innerHTML='';
+    if(r>=g.tasks.length) return winScreen(host,'قرأتِ الميزان الزنبركي بإتقان!',g,()=>{r=0;round();});
+    const t=g.tasks[r], need=new Set(t.hang), hung=new Set(), log=[];
+    let cur=0, asked=false;
+    dots(host,g.tasks.length,r);
+    headerQ(host,t.go,'اضغط على الشيء لتعلّقه في خطاف الميزان، وشاهد الزنبرك والإبرة.');
+    const wrap=el('div','spr');
+    const ticks=[]; for(let i=0;i<=10;i++){
+      const y=44+13*i, ev=i%2===0;
+      ticks.push('<line x1="74" y1="'+y+'" x2="'+(ev?90:84)+'" y2="'+y+'" stroke="#11407F" stroke-width="'+(ev?2:1.2)+'"/>'+
+        (ev?'<text x="96" y="'+(y+4)+'" font-size="11" font-weight="700" fill="#11407F">'+AR(i)+'</text>':''));
+    }
+    const sv=el('div','spr-scale',
+      '<svg viewBox="0 0 200 350" width="100%" style="max-width:230px;direction:ltr" role="img" aria-label="ميزان زنبركي">'+
+      '<circle cx="100" cy="12" r="9" fill="none" stroke="#8a6a3a" stroke-width="4"/>'+
+      '<rect x="62" y="22" width="76" height="164" rx="14" fill="#fff" stroke="#1F6FEB" stroke-width="4"/>'+
+      '<text x="100" y="37" text-anchor="middle" font-size="10" font-weight="700" fill="#E8762F">N</text>'+
+      '<g id="sprPtr" transform="translate(0,44)"><line x1="74" y1="0" x2="132" y2="0" stroke="#E5484D" stroke-width="2.5"/>'+
+      '<path d="M138,0 l-12,-6 v12 z" fill="#E5484D"/></g>'+
+      ticks.join('')+
+      
+      '<path id="sprCoil" d="'+coil(BASE)+'" fill="none" stroke="#6B7C8D" stroke-width="3" stroke-linejoin="round"/>'+
+      '<g id="sprLow" transform="translate(0,'+BASE+')"><line x1="100" y1="'+Y0+'" x2="100" y2="'+(Y0+12)+'" stroke="#6B7C8D" stroke-width="4"/>'+
+      '<circle cx="100" cy="'+(Y0+18)+'" r="6" fill="none" stroke="#6B7C8D" stroke-width="3"/>'+
+      '<text id="sprObj" x="100" y="'+(Y0+60)+'" text-anchor="middle" font-size="40"></text></g></svg>'+
+      '<div class="spr-read" id="sprRead">القراءة: ٠ نيوتن</div>');
+    const side=el('div','spr-side');
+    const tray=el('div','spr-tray');
+    const logEl=el('div','spr-log','<b>قياساتي:</b> <span id="sprLog">لم تعلّق شيئًا بعد</span>');
+    side.append(tray,logEl); wrap.append(sv,side); host.appendChild(wrap);
+    const ptr=sv.querySelector('#sprPtr'), spr=sv.querySelector('#sprCoil'), low=sv.querySelector('#sprLow'),
+          obj=sv.querySelector('#sprObj'), rd=sv.querySelector('#sprRead');
+    function setF(f){ cur=f; ptr.setAttribute('transform','translate(0,'+(44+13*f)+')');
+      const L=BASE+f*STEP; spr.setAttribute('d',coil(L)); low.setAttribute('transform','translate(0,'+L+')'); }
+    function go(to){
+      cancelAnimationFrame(raf); const from=cur, t0=performance.now();
+      (function step(now){ const s=(now-t0)/1000;
+        if(s>=1.2){ setF(to); return; }
+        setF(to+(from-to)*Math.exp(-4.5*s)*Math.cos(11*s)); raf=requestAnimationFrame(step); })(t0);
+    }
+    g.objs.forEach((o,k)=>{
+      const b=el('button','spr-obj'+(need.has(k)?' need':''),'<span class="em">'+o.em+'</span><span>'+o.t+'</span>');
+      b.onclick=()=>{
+        tray.querySelectorAll('.spr-obj').forEach(x=>x.classList.remove('on')); b.classList.add('on');
+        obj.textContent=o.em; go(o.n); rd.textContent='القراءة: '+AR(o.n)+' نيوتن';
+        if(!log.some(x=>x.k===k)) log.push({k,o});
+        sv.parentNode.querySelector('#sprLog').innerHTML=log.map(x=>x.o.em+' '+x.o.t+' = <b>'+AR(x.o.n)+' نيوتن</b>').join(' · ');
+        if(need.has(k)){ hung.add(k); if(!b.querySelector('.ck')) b.appendChild(el('i','ck','✓')); }
+        if(!asked && hung.size===need.size){ asked=true; setTimeout(ask,700); }
+      };
+      tray.appendChild(b);
+    });
+    function ask(){
+      const p=el('div','panel center'); p.style.marginTop='14px';
+      p.appendChild(el('div','q',t.q));
+      const box=el('div','opts');
+      shuffle(t.opts.map((o,k)=>({o,k}))).forEach(({o,k})=>{
+        const b=el('button','opt',o);
+        b.onclick=()=>{
+          if(b.disabled) return;
+          [...box.children].forEach(c=>c.disabled=true);
+          if(k===t.a){ b.classList.add('ok'); good(); }
+          else { b.classList.add('no'); bad();
+            [...box.children].forEach(c=>{ if(c.textContent===t.opts[t.a]) c.classList.add('ok'); }); }
+          if(t.why){ const w=el('div','panel center','💬 '+t.why); w.style.marginTop='12px'; p.appendChild(w); }
+          const nx=el('div','row'); nx.style.marginTop='12px';
+          const nb=el('button','btn', r===g.tasks.length-1?'🏁 النتيجة':'التالي ◀');
+          nb.onclick=()=>{ r++; round(); }; nx.appendChild(nb); p.appendChild(nx);
+          p.scrollIntoView({behavior:'smooth',block:'nearest'});
+        };
+        box.appendChild(b);
+      });
+      p.appendChild(box); host.appendChild(p);
+      p.scrollIntoView({behavior:'smooth',block:'nearest'});
+    }
   }
   round();
 };
@@ -1179,6 +1283,28 @@ const GAMES = [
     { topic:'الأدوية', q:'متى نأخذ الدواء؟', opts:['بإشراف الكبار وبالجرعة الموصوفة','وقت ما نشاء','عند رؤية لونه جميلاً'], a:0 },
     { topic:'المواطن الطبيعية', q:'أي موطن يناسب الحلزون؟', opts:['مكان رطب وظليل','الصحراء الحارة','قمة الجبل الجليدي'], a:0 },
     { topic:'الطيور', q:'لماذا يملك النسر منقاراً معقوفاً؟', opts:['ليمزّق اللحم','ليمتصّ الرحيق','ليكسر البذور'], a:0 }
+  ]},
+
+{ id:'spring', name:'نيوتن: صائد القوى', icon:'⚡', subj:'sci', grade:'الصف الثالث', engine:'spring',
+  desc:'ميزان زنبركي حقيقي: يعلّق الطالب أشياء من حوله (قلم، تفاحة، كتاب، حقيبة…) فيمتد الزنبرك وتتحرك الإبرة وتتغيّر القراءة بالنيوتن حسب ثقل كل شيء، ثم يجيب عن سؤال بسيط من قراءته.',
+  topic:'قياس القوة بالميزان الزنبركي: القراءة بوحدة النيوتن، والمقارنة بين الأثقل والأخف.',
+  src:'درس: الميزان الزنبركي وقياس القوة — الصف الثالث',
+  win:'أصبحتِ صائدة قوى ماهرة!',
+  objs:[ {t:'قلم',em:'🖍️',n:1}, {t:'تفاحة',em:'🍎',n:2}, {t:'كتاب',em:'📚',n:3},
+         {t:'حذاء',em:'👟',n:4}, {t:'زجاجة ماء',em:'🧴',n:5}, {t:'حقيبة',em:'🎒',n:8} ],
+  tasks:[
+    { hang:[1], go:'علّق 🍎 التفاحة في خطاف الميزان', q:'ما قراءة الميزان؟',
+      opts:['٢ نيوتن','٥ نيوتن','٨ نيوتن'], a:0, why:'وقفت الإبرة عند الرقم ٢، فالقراءة ٢ نيوتن.' },
+    { hang:[2], go:'علّق 📚 الكتاب في خطاف الميزان', q:'ما قراءة الميزان؟',
+      opts:['٣ نيوتن','١ نيوتن','٧ نيوتن'], a:0, why:'وقفت الإبرة عند الرقم ٣، فالقراءة ٣ نيوتن.' },
+    { hang:[0,5], go:'علّق 🖍️ القلم ثم 🎒 الحقيبة، وانظر إلى القراءتين', q:'أيهما أثقل؟',
+      opts:['الحقيبة','القلم','هما متساويان'], a:0, why:'قراءة الحقيبة ٨ نيوتن وهي أكبر من قراءة القلم ١ نيوتن.' },
+    { hang:[4], go:'علّق 🧴 زجاجة الماء في خطاف الميزان', q:'قرأتَ ٥ على الميزان. ما وحدة قياس القوة؟',
+      opts:['نيوتن','متر','ثانية'], a:0, why:'القوة تُقاس بوحدة النيوتن، ويُكتب رمزها N.' },
+    { hang:[1,3], go:'علّق 🍎 التفاحة ثم 👟 الحذاء، وقارن القراءتين', q:'كم يزيد وزن الحذاء على وزن التفاحة؟',
+      opts:['٢ نيوتن','٤ نيوتن','٦ نيوتن'], a:0, why:'٤ − ٢ = ٢ نيوتن.' },
+    { hang:[0,2,5], go:'علّق 🖍️ القلم ثم 📚 الكتاب ثم 🎒 الحقيبة', q:'كلما زاد ثقل الشيء، فإن الزنبرك…',
+      opts:['يمتد أكثر','يقصر','لا يتغير'], a:0, why:'القوة الأكبر تشدّ الزنبرك أكثر، فتكبر القراءة.' }
   ]},
 
 { id:'racesci', name:'سباق الفريقين — علوم', icon:'🔬', subj:'sci', grade:'الحلقة الأولى', engine:'race',
