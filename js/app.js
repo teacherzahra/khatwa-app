@@ -18,7 +18,7 @@ var I={
  videos:'<rect x="2.5" y="5" width="14" height="14" rx="3"/><path d="M16.5 10l5-3v10l-5-3"/>',
  class:'<path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.3 6.8 19l1-5.8L3.5 9.2l5.9-.9z"/>',
  tests:'<rect x="3.5" y="3.5" width="17" height="17" rx="4.5"/><path d="M7.5 12.5l3 3 6-7"/>',
- strat:'<path d="M10 3h4v2.5a1.5 1.5 0 1 0 3 0V5h3v5h-1.5a1.5 1.5 0 1 0 0 3H20v6a2 2 0 0 1-2 2h-4v-1.5a1.5 1.5 0 1 0-3 0V21H6a2 2 0 0 1-2-2v-5h1.5a1.5 1.5 0 1 0 0-3H4V5a2 2 0 0 1 2-2h4z"/>',
+ strat:'<path d="M10 3h4v2.5a1.5 1.5 0 1 0 3 0V5h3v5h-1.5a1.5 1.5 0 1 0 0 3H20v6a2 2 0 0 1-2 2h-4v-1.5a1.5 1.5 0 1 0-3 0V21H6a2 2 0 0 1-2-2v-5h1.5a1.5 1.5 0 1 0 0-3H4V5a2 2 0 0 1 2-2h4z"/>',mag:'<path d="M4 5h11a1 1 0 0 1 1 1v13H5a1 1 0 0 1-1-1z"/><path d="M16 9h3a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1h-3"/><path d="M7 9h5M7 12h5M7 15h5"/>',
  heart:'<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',
  play:'<path d="M8 5l11 7-11 7z" fill="currentColor"/>',
  book:'<path d="M12 6c-2-1.6-5-2-8-1.2v13c3-.8 6-.4 8 1.2 2-1.6 5-2 8-1.2v-13c-3-.8-6-.4-8 1.2z"/><path d="M12 6v13"/>',
@@ -40,7 +40,8 @@ var CATS=[
  {k:"books",t:"الكتب",s:"كتيّبات وكراسات",c:"#E58A00",a:"تصفّح الكتاب"},
  {k:"videos",t:"الفيديوهات",s:"شاهد وتعلّم",c:"#E0266F",a:"شاهد الفيديو"},
  {k:"class",t:"إدارة الصف",s:"ألعاب التعزيز",c:"#0E9F9A",a:"افتح الأداة"},
- {k:"strat",t:"التعلّم النشط",s:"استراتيجيات ووسائل",c:"#3D4FD6",a:"تصفّح"}
+ {k:"strat",t:"التعلّم النشط",s:"استراتيجيات ووسائل",c:"#3D4FD6",a:"تصفّح"},
+ {k:"mag",t:"مجلة الذكاء الاصطناعي",s:"أعداد للمعلمين والمهتمين بالتقانة",c:"#9B1C31",a:"اقرأ العدد"}
 ];
 var CAT={};CATS.forEach(function(c){CAT[c.k]=c;});
 var SUBJ={math:"الرياضيات",sci:"العلوم",gen:"عام"};
@@ -56,13 +57,13 @@ function today(){var d=new Date();return d.getFullYear()+"-"+String(d.getMonth()
 function isNew(i){if(!i.date)return false;var a=new Date(i.date+"T00:00:00"),b=new Date(today()+"T00:00:00");return (b-a)/864e5<=14;}
 function gradeOf(i){return i.grade?GRADES[i.grade-1]:null;}
 function kind(i){if(i.video)return "video";if(i.pages&&i.pages.list&&i.pages.list.length)return "book";if(i.url&&/^https:\/\/|\.html$/.test(i.url))return "link";if(i.file)return "file";return "none";}
-function actLabel(i){var k=kind(i);if(k=="video")return "شاهد الفيديو";if(k=="book")return i.cat=="books"?"تصفّح الكتاب":(i.cat=="strat"?"تصفّح":"استعرض الشرائح");return (CAT[i.cat]||CATS[0]).a;}
+function actLabel(i){var k=kind(i);if(k=="video")return "شاهد الفيديو";if(k=="book")return i.cat=="books"?"تصفّح الكتاب":(i.cat=="strat"?"تصفّح":(i.cat=="mag"?"اقرأ العدد":"استعرض الشرائح"));return (CAT[i.cat]||CATS[0]).a;}
 /* نوع الملف المرفق: العروض تُحمّل بامتدادها الأصلي، والكتب PDF */
 function fileExt(p){var m=/\.([a-z0-9]+)$/i.exec(p||"");return m?m[1].toLowerCase():"pdf";}
 function fileLabel(p){var e=fileExt(p);return e=="pdf"?"تحميل PDF":"تحميل العرض ("+e.toUpperCase()+")";}
 function fileDl(i){return (i.fileName||i.title)+"."+fileExt(i.file);}
 /* وحدة الترقيم: صفحة للكتب والوسائل، وشريحة للعروض والألعاب والأنشطة */
-function unitOf(i){return (i.cat=="books"||i.cat=="strat")?"صفحة":"شريحة";}
+function unitOf(i){return (i.cat=="books"||i.cat=="strat"||i.cat=="mag")?"صفحة":"شريحة";}
 function toast(m){var t=$("toast");t.textContent=m;t.classList.add("on");clearTimeout(toast.h);toast.h=setTimeout(function(){t.classList.remove("on");},2200);}
 function link(i){return SITE_URL+"#w-"+i.id;}
 function waLink(){var u=DATA.site.wa||"";return /^https:\/\//.test(u)?u:"#";}
